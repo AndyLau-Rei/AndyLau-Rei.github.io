@@ -1,0 +1,320 @@
+\documentclass{template_Eng}
+
+\begin{document}
+
+\begin{center}
+    \textbf{\underline{\huge ENGG1130 Multivariable Calculus for Engineer}}
+\end{center}
+
+\Large
+
+\textbf{Vector}
+\Eq{
+| \bf{a} \cdot \bf{b} | &\le |\bf{a}| |\bf{b}|	\\
+| \bf{a} + \bf{b} | &\le | \bf{a} | + | \bf{b} |	\\
+{ | \bf{a} + \bf{b} | }^2 + { | \bf{a} - \bf{b} | }^2 \= 2({| \bf{a} |}^2 + {| \bf{b} |}^2)
+}
+\textbf{Projection} \\
+The projection $\bf p$ of $\bf u$ to $\bf v$, as finding component along direction $\bf v$, is
+$$
+\bf{p} = \frac{\bf v}{| \bf v |} \cdot \bf{u}
+$$
+\textbf{Tangent}    \\
+Give a point $\bf r$ on the graph of a vector function.	The \textbf{tangent} is
+$$
+\bf{q}(\omega) = \bf{r} + \omega \bf{r}^\prime
+$$
+where $\omega$ is a free scalar parameter, and $\bf r^\prime$ is derivative of vector function.
+
+\textbf{Volume of parallelepiped}
+$$
+V = \bf a \cdot (\bf b \x \bf c)
+$$
+\textbf{Curve length}
+$$
+s(t) = \int^t_a |\bf r^\prime(\tau)| \,d\tau
+$$
+\Eq{
+\because\quad \frac{d\bf r}{dt} \= \frac{d\bf r}{ds} \cdot \frac{ds}{dt}	\\
+\therefore\quad \bf r^\prime(s) \= \frac{\bf r^\prime(t)}{|\bf r^\prime (t)|}
+}
+$\bf r^\prime(s)$ is an unit tangent vector.
+
+\textbf{Mean Value Theorem}	\\
+Let $f(x, y, z)$ be a smooth function, $P_0 : (x_0, y_0, z_0)$ and $P : (x_0+h, y_0+k, z_0+l)$ are the points on $PP_0$ line.
+$$
+f(x_0+h, y_0+k, z_0+l) - f(x_0, y_0, z_0) = h\frac{\partial f}{\partial x} + k\frac{\partial f}{\partial y} + l\frac{\partial f}{\partial z}
+$$
+
+\newpage
+
+\textbf{Gradient}
+$$
+\nab f = \frac{\partial f}{\partial x}\bf i +  \frac{\partial f}{\partial y}\bf j +  \frac{\partial f}{\partial z}\bf k
+$$
+Geometric meaning:	\\
+1. The gradient is the direction of the maximum increase of $f(x, y, z)$.	\\
+2. The gradient is the normal vector of the given point on the surface.	\\
+3. $\bf u$ in $\bf u \cdot \bf \nab f = 0$  gives the direction of no change on $f$.
+
+\textbf{Directional Derivative}	\\
+Given point P, unit vector $\bf b$, and function $f(x, y, z)$, $s$ is the distance between two points,
+$$
+D_b f = \frac{df}{ds} = \frac{\bf b}{|\bf b|} \cdot \nab f
+$$
+Geometric meaning:	\\
+1. The rate of increase of $f(x,y,z)$ value per unit distance in the direction of $\bf b$ at point P.
+
+\textbf{Potential function}	\\
+The scalar function $f(x, y, z)$ is called a potential function if there is a vector function $\bf v(x, y, z)$ such that 
+$$
+\bf v(x, y, z) = \nab f(x, y, z)
+$$
+It is conservative. The form is similar to $ f(x) = \frac d{dx} F(x) $.
+
+\textbf{Divergence}
+$$
+\t{div $\bf v$}= \nab \cdot \bf v = \frac{\partial v_1}{\partial x} + \frac{\partial v_2}{\partial y} + \frac{\partial v_3}{\partial z}
+$$
+\textbf{Curl}
+$$
+\t{curl $\bf v$} = \nab \x \bf v = \deter{
+\bf i & \bf j & \bf k	\\
+\frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z}	\\
+v_1 & v_2 & v_3
+} = (\frac{\partial v_3}{\partial y}-\frac{\partial v_2}{\partial z})\bf{i} + (\frac{\partial v_1}{\partial z}-\frac{\partial v_3}{\partial x})\bf{j} + (\frac{\partial v_2}{\partial x}-\frac{\partial v_1}{\partial y})\bf{k}
+$$
+In 2D, it only has z-component: $(\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y})\bf k$.
+
+\textbf{Interpretation of divergence: the flux density near a point}	\\
+Consider a point $P$ on a surface S of tiny solid $D$,
+$$
+\nab \cdot \bf F(P) \simeq \frac1{\t{Volume D}} \iint_S \bf F \cdot \hat{\bf n} \, dS
+$$
+\textbf{Interpretation of curl: the circulation density around any given point.}	\\
+Consider a point $P$ on a tiny surface $S$ with boundary $C$,
+$$
+(\nab \x \bf F ) \cdot \hat{\bf n}(P) \simeq \frac{\oint_C \bf F \, d\bf r}{\t{Area S}}
+$$
+
+\newpage
+
+\textbf{Line integral}
+$$
+\int_C \bf F(\bf r) \cdot \, d\bf r = \int_C (F_1 dx + F_2 dy + F_3 dz) =  \int_a^b \bf F(\bf r(t)) \cdot \bf r^\prime(t) \, dt
+$$
+where $C$ is a path.    \\
+Notice:	\\
+1. A closed path is defined as $a = b$ ($\int_C \to \oint_C$).	\\
+2. Each point in a smooth curve has a unique tangent.
+
+\textbf{Path independence}
+$$
+\int_A \bf F \cdot \, d\bf r = \int_B \bf F \cdot \, d\bf r \Leftrightarrow \bf F = \nab f \Leftrightarrow  \t{curl $\bf F$}= 0
+$$
+where $AB$ is in a simply connected domain and has the same starting and ending points.	\\
+If the integral is path-independent,
+$$
+\int_a^b \bf F \cdot \, d\bf r = f(b) - f(a)
+$$
+It implies $\oint_C = 0$.
+
+\textbf{Parametrization of a straight line}
+$$
+\bf r(t) = \bf A + t(\bf B- \bf A)
+$$
+where $AB$ is the path.
+
+\textbf{Tangent plane}	\\
+Let $z = f(x, y)$, there is $\nab f(A) = [h, k ,l]$.	\\
+The tangent plane at point $A = [x_0, y_0, z_0]$ is 
+$$
+h(x-x_0) + k(y-y_0)+l(z-z_0) = 0
+$$
+
+\textbf{Chain rule}	\\
+Let $f(x(t),y(t), z(t))$,
+$$
+\frac{\partial f}{\partial t} = \frac{\partial f}{\partial x}\frac{\partial x}{\partial t} + \frac{\partial f}{\partial y}\frac{\partial y}{\partial t} + \frac{\partial f}{\partial z}\frac{\partial z}{\partial t}
+$$
+$$
+\frac{df}{dt} = \frac{\partial f}{\partial x}\frac{dx}{dt} + \frac{\partial f}{\partial y}\frac{dy}{dt} + \frac{\partial f}{\partial z}\frac{d z}{dt}
+$$
+Note that $f_{xy} = f_{yx}$ where they are continuous second partials.
+
+\newpage
+
+\textbf{Double integral}
+$$
+\iint_R f(x,y) \, dA = \int_a^b \int_{g(x)}^{h(x)} f(x,y) \, dy dx = \int_c^d \int_{p(y)}^{q(y)} f(x,y) \, dx dy
+$$
+where $ab$ and $cd$  are fixed points.	\\
+As $Right-Up$ is positive, $gp$ is the lower limit while $hq$ is the upper limit.
+
+\textbf{Changing variable - Jacobian-2D}
+$$
+J = \frac{\partial (x,y)}{\partial (u,v)} = \deter{
+\frac{\partial x}{\partial u} & \frac{\partial x}{\partial v}	\\
+\frac{\partial y}{\partial u} & \frac{\partial y}{\partial v}
+} = \frac{\partial x}{\partial u} \frac{\partial y}{\partial v} - \frac{\partial x}{\partial v}\frac{\partial y}{\partial u}
+$$
+Thus, its absolute value is used.
+$$
+\iint_R f(x,y) \, dxdy = \iint_{R^*} f(x(u,v),y(u,v)) \cdot |J| \, dudv
+$$
+
+\textbf{Transfer xy-plane to polar plane}	\\
+Let $x = r\cos\th$ and $y = r\sin\th$,
+$$
+\iint_R f(x,y) \, dxdy = \iint_{R^*} f(r\cos\th, r\sin\th) \cdot r \, drd\th
+$$
+
+\textbf{Green's theorem in 2D}
+$$
+\iint_R (\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}) \, dxdy = \oint_C \bf F \cdot \, d\bf r = \oint_C (F_1dx+F_2dy)
+$$
+where $R$ is a simply connected region bounded by $C$ with a simple closed curve.
+
+\textbf{Area by Green's theorem}	\\
+Define area as $A = \iint_R 1 \, dxdy$, to be convenience, let $\bf F = [-y, x]$,
+$$
+\therefore\quad A = \frac12 \oint_C \bf F \cdot \, d\bf r = \frac12 \oint_C (xdy - ydx)
+$$
+
+\textbf{Line integral is positive as the path's left-hand is always in region R.}	\\
+\textbf{$R$ is the region referring to the variables of integral (i.e. $dxdy$).}
+
+\newpage
+
+\textbf{Parametric representations: Surface}
+\begin{itemize}[noitemsep,topsep=-5pt]
+    \item
+    Cylinder:
+    $$\bf r(u,v) = [a\cos u, a\sin u, v]$$
+    $\bf r_u(u,v) = [-a\sin u, a \cos u, 0]$    \\
+    $ \bf r_v(u,v) = [0, 0, 1]$
+    $$\bf N (u,v) = [a\cos u, a\sin u, 0]$$
+    $|\bf N(u, v)| = a$
+    \item
+    Sphere: 
+    $$\bf r(u,v) = [a\cos v \cos u, a\cos v \sin u, a\sin v]$$
+    where $u \in [0, 2\pi]$ and $v \in [-\frac\pi2, \frac\pi2]$.    \\
+    $\bf r_u(u,v) = [-a\cos v\sin u, a\cos v \cos u, 0]$  \\
+    $\bf r_v(u,v) = [-a\sin v\cos u, -a\sin v \sin u, a\cos v]$
+    $$
+    \bf N (u,v) = [a^2\cos^2 v\cos u , a^2\cos^2 v\sin u , a^2 \cos v\sin v]
+    $$
+    $
+    |\bf N(u, v)| = a^2\cos v
+    $
+    \item
+    Cone: $z = a\sqrt{x^2+y^2}$
+    $$
+    \bf r(u,v) = [u\cos v, u\sin v, au]
+    $$
+    $\bf r_u(u,v) = [\cos v, \sin v, a]$	\\
+    $\bf r_v(u,v) = [-u\sin v, u\cos v, 0]$
+    $$
+    \bf N (u,v) = [-au\cos v, -au\sin v, u]
+    $$
+    $
+    |\bf N(u, v)| = \sqrt{1+a^2} u
+    $
+\end{itemize}
+
+\textbf{Be aware of $\pm \bf N$ (i.e. inverted cone should have negative z-component).}
+
+\textbf{Surface integral}	\\
+Note that $dS = |\bf N| dudv$ is the element of surface S.
+$$
+\iint_S f \, dS = \iint_R f(\bf r(u, v)) |\bf N| \, dudv
+$$
+where $f(x,y)$ is scaled-valued function.	\\
+Geometric meaning of $\iint_S f \, dS$:	\\
+1. If $f = 1$,  it is surface area.	\\
+2. If $f$ is surface density, it is the total mass of S.	\\
+3. If $f$ is density times $x^2+y^2$, it is moment of inertia of S.
+
+\newpage
+
+\textbf{Scalar function}	\\
+If $S$ is given by $z = f(x, y)$, let $\bf r = [x, y, f(x, y)]$,
+$$
+\iint_S g(\bf r) \, dS = \iint_R g(x, y, f(x, y)) \sqrt{1 + f_x^2 + f_y^2}\, dxdy
+$$
+where $f_x = \frac{\partial f}{\partial x}$, and $R$ is the region refers to $xy$.
+
+\textbf{Flux integral}
+$$
+\iint_S \bf F \cdot \hat{\bf n} \, dS = \pm\iint_R \bf F(\bf r(u,v)) \cdot \bf N(u, v) \, dudv = \pm \iint_R (F_1 N_1 + F_2 N_2 + F_3 N_3) \, dudv
+$$
+Note that
+$$
+\begin{matrix}
+    \cos \alpha = \hat{\bf n}_1 & \cos \beta = \hat{\bf n}_2 & \cos \gamma = \hat{\bf n}_3  \\
+    \cos\alpha \, dS = dydz & \cos\beta \, dS = dzdx & \cos\gamma \, dS = dxdy
+\end{matrix}
+$$
+It gives
+$$
+= \pm \iint_S (F_1 \cos \alpha + F_2 \cos \beta + F_3 \cos \gamma) \, dS = \pm \iint_R ( F_1 \, dydz + F_2 \, dzdx + F_3 \, dxdy)
+$$
+
+\textbf{Triple integral: Pillar-base}
+$$
+\iiint_D f(x, y, z) \, dV = \int_a^b \int_{g(x)}^{h(x)} \int_{G(x,y)}^{H(x,y)} f(x, y, z) \, dzdydx
+$$
+The innermost integral is the "pillar" along the z-direction.	\\
+Enter $D$ from $G(x,y)$ to $H(x,y)$. They may expressed in parametric representation.	\\
+"Base" is the shadow of $D$ projected on xy-plane (double integral).
+
+\textbf{Changing variable - Jacobian-3D}
+$$
+J = \frac{\partial (x,y,z)}{\partial (u,v,w)} = \deter{
+\frac{\partial x}{\partial u} & \frac{\partial x}{\partial v} & \frac{\partial x}{\partial w}	\\
+\frac{\partial y}{\partial u} & \frac{\partial y}{\partial v} & \frac{\partial y}{\partial w}	\\
+\frac{\partial z}{\partial u} & \frac{\partial z}{\partial v} & \frac{\partial z}{\partial w}
+}
+$$
+\vspace{-25pt}
+\begin{center}
+\begin{tabular}{ c | c | c }
+Cylindrical & $\begin{matrix}x=r\cos\th & y=r\sin\th & z=z\end{matrix}$ & $dV = r \, dzdrd\th$ \\ 
+\hline
+Spherical & $\begin{matrix}x=\rho\sin\phi\cos\th & y=\rho\sin\phi\sin\th & z=\rho\cos\phi \end{matrix}$ & $dV = \rho^2\sin\phi \, d\rho d\phi d\th$
+\end{tabular}
+\end{center}
+
+\textbf{Divergence Theorem}	\\
+Let S be a closed orientable surface enclosing a simply connected solid region D,
+$$
+\iiint_D \nab \cdot \bf F \, dV = \iint_S \bf F \cdot \hat{\bf n} \, dS
+$$
+1. It is useful for computing the flux over closed surfaces.	\\
+2. $\iint_S (\nab \x \bf F) \cdot \hat{\bf n} \, dS = 0$.
+
+\newpage
+
+\textbf{Mean Value theorem of triple integral}
+$$
+\iiint_D f(x,y,z) \, dV = f(x_0,y_0,z_0) V(D)
+$$
+where $V(D)$ is the volume of solid.
+
+\textbf{Stokes' theorem}	\\
+Let $S$ be an orientable, simply-connected surface and $C$ is the boundary curve of it,
+\Eq{
+\oint_C \bf F \, d\bf r \= \iint_S (\nab \x \bf F) \cdot \hat{\bf n} \, dS  \\
+\= \iint_R [(\frac{\partial F_3}{\partial y}-\frac{\partial F_2}{\partial z})N_1 + (\frac{\partial F_1}{\partial z}-\frac{\partial F_3}{\partial x})N_2 + (\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y})N_3] \, dudv
+}
+
+\textbf{Green's identity}
+$$
+\iiint_D (f \nab^2 g + \nab f \cdot \nab g) \, dV = \iint_S f \frac{\partial g}{\partial n} \, dA
+$$
+$$
+\iiint_D (f \nab^2 g - g \nab^2 f) \, dV = \iint_S (f \frac{\partial g}{\partial n} - g \frac{\partial f}{\partial n}) \, dA
+$$
+where $\frac{\partial f}{\partial n} = \hat{\bf n} \cdot \nab f$ is the directional derivative.
+
+\end{document}

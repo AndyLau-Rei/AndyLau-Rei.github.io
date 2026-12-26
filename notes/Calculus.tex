@@ -1,0 +1,169 @@
+\documentclass{template_Eng}
+
+\begin{document}
+
+\begin{center}
+\textbf{\underline{\Huge MATH1510 Calculus for Engineer}}
+\end{center}
+
+\textbf{Existence of limit}
+$$
+\lim_{x \to c^+} f(x) = \lim_{x \to c^-} f(x) = \lim_{x \to c} f(x)
+$$
+
+\textbf{Continuity} \\
+$f(x)$ is continuous at $x = c$ if 
+$$
+f(c) = \lim_{x \to c} f(x)
+$$
+
+\textbf{Intermediate Value Theorem} \\
+IVT states that there must have a $c$ in $(a, b)$ so that $f(c)$ is in between $f(a)$ and $f(b)$ if $f(x)$ is \textbf{continuous} in $[a, b]$.
+
+\textbf{Extreme Value Theorem}  \\
+EVT states that there must be $x_1$ and $x_2$ in $[a, b]$ so that $f(x_1)$ is maximum value while $f(x_2)$ is minimum value.
+$$
+\t{i.e.}\quad f(x_1) \le f(x) \le f(x_2)
+$$
+if $f(x)$ is \textbf{continuous} in [a, b].
+
+\textbf{Definition of derivative}
+$$
+f^\prime(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}h
+$$
+
+\textbf{Differentiability}  \\
+$f(x)$ is differentiable at $x$ if
+$$
+\lim_{h \to 0^+} \frac{f(x+h) - f(x)}h = \lim_{h \to 0^-} \frac{f(x+h) - f(x)}h
+$$
+Note that DIFFERENTIABILITY means CONTINUITY \textbf{BUT} CONTINUITY does not mean DIFFERENTIABILITY.
+
+\textbf{Derivatives of inverse trigonometric functions}
+$$\begin{matrix}
+    \frac d{dx} \sin^{-1}x = \frac 1{\sqrt{1-x^2}} &
+    \frac d{dx} \cos^{-1}x = -\frac 1{\sqrt{1-x^2}} &
+    \frac d{dx} \tan^{-1}x = \frac 1{1+x^2} \\
+    \frac d{dx} \cot^{-1}x = -\frac 1{1+x^2} &
+    \frac d{dx} \sec^{-1}x = \frac 1{|x|\sqrt{x^2-1}} &
+    \frac d{dx} \csc^{-1}x = -\frac 1{|x|\sqrt{x^2-1}}
+\end{matrix}$$
+
+\textbf{Derivative of inverse function}
+$$
+(f^{-1}(x))^\prime = \frac 1{f^\prime(f^{-1}(x))}
+$$
+
+\textbf{Linearization at $x = a$}
+$$
+L(x) = f(a) + f^\prime(a)(x-a)
+$$
+
+\textbf{Rolle's Theorem}    \\
+It states that there must exist a $c$ in $(a, b)$ so that
+$$
+f^\prime(c) = 0
+$$
+if $f(a) = f(b)$ and $a \ne b$ and $f(x)$ is \textbf{continuous} in $[a, b]$.
+
+\textbf{Lagrange's MVT} \\
+It states that there must exist a $c$ in $(a, b)$ so that
+$$
+f^\prime(c) = \frac{f(b) - f(a)}{b - a}
+$$
+if $f(x)$ is \textbf{continuous} in $[a, b]$.
+
+\textbf{Cauchy's MVT}   \\
+It states that there exists a $c$ in $(a ,b)$ so that
+$$
+\frac{f^\prime(c)}{g^\prime(c)} = \frac{f(b) - f(a)}{g(b) - g(a)}
+$$
+if $f(x)$ and $g(x)$ are continuous in $[a, b]$ and differentiable in $(a, b)$, and $g^\prime(x) \ne 0$.
+
+\textbf{Mean Value Theorem for Definite Integrals}
+$$
+(b - a)f(c) = \int_a^b f(x) \, dx
+$$
+where $c$ is in $[a, b]$ and $f(c)$ is called average value of $f(x)$.
+
+Define below,
+\Eq{
+F(x) \= \int_a^x f(t) \, dt	\\
+F^\prime(x) \= \frac d{dx} \int_a^x f(t) \, dt = f(x)
+}
+Proof:
+\Eq{
+F^\prime(x) \= \lim_{h \to 0} \frac{F(x+h) - F(x)}h 	\\
+\= \lim_{h \to 0} \frac{\int_a^{x+h} f(t) \, dt - \int_a^x f(t) \, dt}h 	\\
+\= \lim_{h \to 0} \frac{\int_x^{x+h} f(t) \, dt}h 	\\
+\= \lim_{h \to 0} \frac{\int_x^{x+h} f(t) \, dt}{x+h-x}	\\
+\= \lim_{c \to x} f(c)	\\
+\= f(x)
+}
+
+\textbf{Riemann Sum}
+$$
+\lim_{n \to \infty} \sum_{i = 1}^n  f(a + \frac{b- a}n i)\frac{b-a}n = \int_a^b f(x) \, dx
+$$
+$\frac{b-a}n$ means very a small width.	\\
+$a+\frac{b-a}n i$ means next point is obtained by adding $a$ and $i$ widths.	\\
+$\sum_{i=1}^n f(a+\frac{b-a}n i)$ means many heights are added.
+
+Example:
+$$
+I = \lim_{n \to \infty} \frac1n(\frac 1{\sqrt{1+\frac1n}} + \frac 1{\sqrt{1+\frac2n}} + ... + \frac 1{\sqrt{1+\frac{2n}n}})
+$$
+As there are $2n$, consider $f(x) = \frac1{\sqrt{1+x}}$, and thus,
+\Eq{
+I \=  \lim_{n \to \infty} \frac1n(\frac 1{\sqrt{1+\frac1n}} + \frac 1{\sqrt{1+\frac2n}} + ... + \frac 1{\sqrt{1+\frac{2n}n}})	\\
+\= \lim_{n \to \infty} \sum_{i = 1}^{2n} \frac{2-0}{2n} \cdot f(0 + \frac1n i)	\\
+\= \int_0^2 \frac1{\sqrt{1+x}} \, dx	\\
+I \= 2\sqrt3 - 2
+}
+Example:
+$$
+I = \lim_{n \to \inf} \frac1n[\sin(\frac{\pi}n) + \sin(\frac{2\pi}n) + ... + \sin(2\pi)]
+$$
+As there are $2n$, consider $f(x) = \sin(\pi x)$ and thus,
+\Eq{
+I \= \lim_{n \to \infty} \sum_{i=1}^{2n}\frac{2-0}{2n} \cdot f(0+\frac1ni)	\\
+\= \int_0^2 \sin(\pi x) \, dx	\\
+\= 0
+}
+
+\textbf{Radius of convergence}  \\
+It describes how the series behaves if $x$ is given.
+$$
+R = \lim_{n \to \infty} \Big |\frac{c_n}{c_{n+1}} \Big|
+$$
+Converge: $|x-a| < R$	\\
+Diverge: $|x-a| > R$
+
+\textbf{Taylor operation}   \\
+Denote $f(x)$ at $x=a$.	\\
+$$
+\sum_{n=0}^\infty \frac{f^{(n)}(a)}{n!}(x-a)^n
+$$
+Lagrange form of ramainder is
+$$
+\frac{f^{(n+1)}(c)}{(n+1)!}f(x-a)^{n+1}
+$$
+where $c \in (a,x)$.
+
+\textbf{Some basic Maclaurin series}
+$$
+\sin x = \sum_{n=0}^\infty \frac{(-1)^nx^{2n+1}}{(2n+1)!} = x - \frac{x^3}{3!} + \frac{x^5}{5!} + ...
+$$
+$$
+\cos x = \sum_{n=0}^\infty \frac{(-1)^nx^{2n}}{(2n)!} = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} + ...
+$$
+$$
+e^x = \sum_{n=0}^\infty \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + ...
+$$
+$$
+\frac1{1-x} = \sum_{n=0}^\infty x^n = 1 + x + x^2 + ...
+$$
+$$
+\ln(1+x) = \sum_{n=1}^\infty (-1)^{n+1}\frac{x^n}{n!} = x - \frac{x^2}{2!} + \frac{x^3}{3!}
+$$
+\end{document}

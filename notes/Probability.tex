@@ -1,0 +1,675 @@
+\documentclass{template_Eng}
+
+\def\P{\mathbb{P}}
+\def\E{\mathbb{E}}
+\begin{document}
+
+\large
+
+\begin{center}
+    \textbf{\underline{\huge ENGG2760 Probability for Engineer}}
+\end{center}
+
+\textbf{Mutinomial coefficient} \\
+It describes the number of possible partitions into $i$ groups with size $k_i$.
+$$
+\pmat{
+    n \\
+    k_1, k_2, ..., k_i
+} = \frac{n!}{k_1! \cdot k_2! \cdot ... \cdot k_i!}
+$$
+\textbf{Difference rule}
+$$
+\P(A \cap B^c) = \P(A) - \P(A \cap B)
+$$
+\textbf{Inclusion-exclusion principle}
+$$
+\P(A \cup B) = P(A) + P(B) - P(A \cap B)
+$$
+\textbf{Conditional probability}
+$$
+\P(A \mid B) = \frac{\P(A \cap B)}{\P(B)}
+$$
+\textbf{Conditional probability with complement}
+$$
+\P(A^c \mid B) = 1 - \P(A \mid B)
+$$
+\textbf{Multiplication rule}
+$$
+\P(E_1 \cap E_2 \cap ... \cap E_n) = \P(E_1) \P(E_2 \mid E_1) ... \P(E_n \mid E_1 \cap ... \cap E_{n-1})
+$$
+\textbf{Bayes' rule}
+$$
+\P(B \mid A) = \frac{\P(A \mid B)\P(B)}{\P(A)}
+$$
+\textbf{The law of total probability}
+$$
+\P(A) = \P(A \cap B) + \P(A \cap B^c)
+$$
+Given that $B_i \cap B_j = \varnothing$ and $\sum B_i = \Omega$, it is generalized as $\P(A) = \sum_i^n \P(A \mid B_i) \P(B_i)$.
+
+\textbf{Independence}   \\
+Events $A$ and $B$ are independent if
+$$
+\P(A \cap B) = \P(A)\P(B)
+$$
+It is equivalent to
+$$
+\P(A \mid B) = \P(A)
+$$
+\textbf{Conditional independence}   \\
+Events $A$ and $B$ are conditional independent on event $C$ if
+$$
+\P(A \cap B \mid C) = \P(A \mid C)\P(B \mid C)
+$$
+It is equivalent to
+$$
+\P(A \mid B \cap C) = \P(A \mid C)
+$$
+\textbf{Independence with complment}    \\
+If $A$ and $B$ are independent, then their complements are also independent.
+$$
+\P(A^c \cap B^c) = \P(A^c)\P(B^c)
+$$
+
+\newpage
+
+\textbf{1.1.0 Discrete Random variable $X$}   \\
+$X$ is a function from the sample space to the real numbers.
+$$
+X : S \to \R
+$$
+$R_X$ is the set of possible values of discrete $X$, as it is countable.
+\begin{itemize}[itemsep=5pt,topsep=-5pt]
+    \item
+    Binomial($n,p$): \textbf{the number of successes} over \textbf{$n$ independent trials}, each with a success probability $p$.
+    \item
+    Geometric($p$): \textbf{the first time success} over \textbf{a series of independent trials}, each with a success probability $p$.
+    \item
+    Bernoulli($p$) models the random events with \textbf{only two possible outcomes}.
+    \item
+    Poisson($\lambda$) depicts \textbf{a larger number of independent trials} while the expected number of successes remains small.
+    $$
+    \P(\t{Poisson}(\lambda) = k) = \lim_{n \to \infty} \P(\t{Binomial}(n, \frac{\lambda}n) = k)
+    $$
+\end{itemize}
+
+\textbf{1.1.1 Probability mass function (PMF)}
+\begin{itemize}[noitemsep,topsep=-5pt]
+    \item
+    $X \sim \t{Binomial}(n, p)$
+    $$
+    p(k) = \P(X = k) = {n \choose k} p^k (1-p)^{n-k}
+    $$
+    \item
+    $X \sim \t{Geometric}(p)$
+    $$
+    p(k) = \P(X = k) = p(1-p)^{k-1}
+    $$
+    \item
+    $X \sim \t{Bernoulli}(p)$
+    $$
+    p(k) = \P(X = k) = \begin{cases}
+    p & k = 1 \\ 1-p & k = 0
+    \end{cases}
+    $$
+    \item
+    $X \sim \t{Poisson}(\lambda)$
+    $$
+    p(k) = \P(X = k) = e^{-\lambda} \frac{\lambda^k}{k!}
+    $$
+\end{itemize}
+Properties of PMF:
+\vspace{-14pt}
+\begin{center}
+\begin{tabular}{c | c | c}
+    $0 \le p(k) \le 1$
+    & $\sum_{k \in R_k} p(k) = 1$
+    & $\P(k \in A) = \sum_{k \in A} p(k)$
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+
+\textbf{1.1.2 Cumulative distribution function (CDF)}   \\
+It can be defined for any kind of random variable.
+$$
+F(k) = \P(X \le k)
+$$
+\begin{itemize}[noitemsep,topsep=-15pt]
+    \item
+    $X \sim \t{Binomial}(n, p)$
+    $$
+    F(k) = \P(X \le k) = (1-p)^n + np(1-p)^{n-1} + ... + {n \choose k} p^k (1-p)^{n-k}
+    $$
+    \item
+    $X \sim \t{Geometric}(p)$
+    $$
+    F(k) = \P(X \le k) = 1 - \P(X > k) = 1 - (1-p)^k
+    $$
+\end{itemize}
+Basic formulas:
+$$
+\P(a < X \le b) = F(b) - F(a) = \P(X \le b) - \P(X \le a) 
+$$
+$$
+\P(X < k) = \P(X \le k) - \P(X = k)
+$$
+
+\textbf{1.1.3 Expectation} \\
+The law of the unconscious statistician (LOTUS) gives that for any function of random variables, 
+$$
+\E[f(X,Y)] = \sum_{(x_i,y_i) \in R_{XY}} f(x_i, y_i) \cdot p(x_i, y_i)
+$$
+Expectation of some random variables $X$:
+\vspace{-14pt}
+\begin{center}
+\begin{tabular}{c | c | c | c}
+    Geometric($p$): $\frac1p$ & Bernoulli($p$): $p$
+    & Binomial($n,p$): $n p$ & Poisson($\lambda$): $\lambda$
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+Expectation is a linear operator:
+\begin{itemize}[noitemsep,topsep=-10pt]
+    \item
+    $\E[aX+bY+c] = a\E[X] + b\E[Y] + c$
+    \item
+    $\E[X_1 + X_2 + ... + X_n] = \E[X_1] + \E[X_2] + ... + \E[X_n]$
+\end{itemize}
+
+\textbf{1.1.4 Variance}   \\
+The variance of a random variable $X$ is defined as
+$$
+\sigma^2 = \t{Var}(X) = \E[(X-\mu_X)^2] = \E[X^2] - (\E[X])^2
+$$
+where $\sigma$ is standard deviation and $\mu_X$ is the expectation of $X$. \\
+If the random variable is $aX+b$,
+$$
+\t{Var}(aX+b) = a^2\t{Var}(X)
+$$
+Variance is not a linear operator, but if $X_i$'s are pairwise independent,
+$$
+\t{Var}(X_1 + X_2 + ... + X_n) = \t{Var}(X_1) + \t{Var}(X_2) + ... + \t{Var}(X_n)
+$$
+Variance of some random variables $X$:
+\vspace{-14pt}
+\begin{center}
+\begin{tabular}{c | c | c | c}
+    Geometric($p$): $\frac{1-p}{p^2}$
+    & Bernoulli($p$): $p(1-p)$
+    & Binomial($p$): $np(1-p)$
+    & Poisson($\lambda$): $\lambda$ 
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+
+\textbf{1.2.0 Joint PMF}  \\
+Since the random variables are dependent, so more random variables are included
+$$
+p(x, y) = \P(X = x, Y = y) = \P((X=x) \cap (Y=y))
+$$
+If $R_X = \{x_1, x_2, ..., x_i\}$ and $R_Y = \{y_1, y_2, ..., y_i\}$,
+$$
+R_{XY} \subset R_X \x R_Y = \{(x_i,y_i) | x_i \in R_X, y_i \in R_y\}
+$$
+By the law of total probability, the marginal PMF of X is
+$$
+    p(x) = \P(X = x) = \sum_{y_i \in R_Y} \P(X = x, Y = y_i) = \sum_{y_i \in R_Y} p(x, y_i)
+$$
+\textbf{1.2.1 Conditional PMF}    \\
+For $x \in X$ and $y \in Y$, the conditional PMF of X given Y is 
+$$
+p(x|y) = \P(X = x | Y = y) = \frac{\P(X = x, Y = y)}{\P(Y = y)} = \frac{p(x,y)}{p(y)}
+$$
+\textbf{1.2.2 Independent random variables (1)}    \\
+If two discrete random variables $X$ and $Y$ are independent,
+$$
+p(x,y) = p(x)p(y)
+$$
+It is equivalent to $p(x|y) = p(x)$.
+
+\textbf{1.2.3 Expectation with conditioning and independence (1)}    \\
+Conditional PMF repalces $f(X,Y)$. The expectation of $g(X)$ given $Y = y$ is
+$$
+\E[g(X) | Y = y] = \sum_{x_i \in R_X} g(x_i) \cdot p(x_i | y)
+$$
+Note that $\E[X | Y = y]$ is a function of $y$ as $g(Y) = \E[X | Y]$.   \\
+Recall the law of total probability, it gives the law of total expectation:
+$$
+\E[X] = \sum_{y_i \in R_Y} \E[X | Y = y_i]p_Y(y_i) = \P(Y)\E[X|Y] + \P(Y^c)\E[X|Y^c]
+$$
+If $X$ and $Y$ are independent, for any function $f(X)$ is also independent to $Y$. Then, 
+$$
+\E[f(X)|Y] = \E[f(X)]
+$$
+Besides, for any function $f$ and $g$,
+$$
+\E[f(X) \cdot g(Y)] = \E[f(X)] \cdot \E[g(Y)]
+$$
+Beware of the condition: every $f \cdot g$ needs proof to guarantee the independence.
+
+\textbf{\&.2 Conditional variance}    \\
+(\& for any random variable) Let $\mu_{X|Y} = \E[X | Y = y]$, by definition of variance,
+$$
+\t{Var}(X|Y=y) = \E[X^2|Y=y] - \mu_{X|Y}(y)^2
+$$
+By the law of total variance,
+$$
+\t{Var}(X) = \E[\t{Var}(X|Y)] + \t{Var}(\E[X|Y])
+$$
+\textbf{\&.2 Covarience and uncorrelated random variables} \\
+(\& for any random variable) Covarience of random variables $X$ and $Y$ with $\mu_X$ and $\mu_Y$ is defined as
+$$
+\t{Cov}[X, Y] = \E[(X-\mu_X)(Y-\mu_Y)] = \E[XY] - \E[X]\E[Y]
+$$
+The variables are uncorrelated iff $\t{Cov}[X,Y] = 0$.  \\
+Thus, "Independence $\Rightarrow$ Uncorrelatedness" but it is not always true for the converse.    \\
+Properties of covariance:
+\vspace{-14pt}
+\begin{center}
+\begin{tabular}{c | c}
+    Cov$(X,X) = \t{Var}(X)$ & Cov$(X,Y)$ = Cov$(Y,X)$     \\
+    \hline
+    Cov$(aX+c,Y) = a\t{Cov}(X,Y)$ & Cov$(X+Y,Z) = \t{Cov}(X,Z) + \t{Cov}(Y,Z)$
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+\textbf{2.1.0 Continuous random variable}   \\
+A random variable $X$ with CDF $F(x)$ is continuous if $F(x)$ is a continuous function for all $x \in R_X$.   \\
+Note that for all continuous random variable, PMF fails since $\P(X = x) = 0$.
+\begin{itemize}[itemsep=5pt,topsep=-5pt]
+    \item
+    $\t{Uniform}(a, b)$: the uniformity implies that the probability of an interval of length $l$ in $[a,b]$ must be proportional to its length.
+    \item
+    $\t{Exponential}(\lambda)$: it models the time $T$ elapsed between events. $\lambda = \frac1T$ is the "frequency".
+    \item
+    $\mathcal{N} (\mu, \sigma^2)$: the being is for the Central Limit Theorem. $\mu$ is mean and $\sigma^2$ is variance.
+\end{itemize}
+The range of $X$ is the set of real numbers $x$ for which the PDF is larger than zero.
+$$
+R_X = \{x | f(x) > 0\}
+$$
+
+\newpage
+
+\textbf{2.1.1 CDF of continuous random variable}    \\
+Note that the use of $<$ and $\le$ does not matter as each individual point gets zero probability.  \\
+For every CDF $F : \R \to [a,b]$, it gives the following properties:
+\vspace{-14pt}
+\begin{center}
+\begin{tabular}{c | c | c}
+    $F$ is monotonically increasing
+    & $\lim_{x\to-\infty} F(x) = a$
+    & $\lim_{x\to\infty} F(x) = b$
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+\begin{itemize}[itemsep=5pt,topsep=-5pt]
+    \item
+    $X \sim \t{Uniform}(a, b)$
+    $$
+    F(x) = \P(X \le x) = \begin{cases}
+    0 & x < a  \\
+    \frac{x-a}{b-a} & a \le x \le b  \\
+    1 & x > b
+    \end{cases}
+    $$
+    \item
+    $X \sim \t{Exponential}(\lambda) = \lim_{n\to\infty} \frac1n \cdot \t{Geometric}(\frac\lambda n)$
+    $$
+    F(x) = \P(X \le x) = \begin{cases}
+    1-e^{-\lambda x} & x \ge 0  \\
+    0 & \t{otherwise}
+    \end{cases}
+    $$
+\end{itemize}
+\vspace{-14pt}
+Basic formulas:
+$$
+\P(a < X \le b) = \P(X \le b) - \P(X \le a) = F(b) - F(a)
+$$
+Again, the use of $<$ and $\le$ gives no effect.
+
+\textbf{2.1.2 Probability density function PDF} \\
+If $F(x)$ is differentiable at $x \in (a,b)$, PDF is the derivative of its CDF.
+$$
+f(x) = \lim_{\delta \to 0^+} \frac{\P(x < X \le x + \delta)}{\delta} = \lim_{\delta \to 0^+} \frac{F(x+\delta) - F(x)}{\delta} = F^\prime(x)
+$$
+\begin{itemize}[itemsep=5pt,topsep=-5pt]
+    \item
+    $X \sim \t{Uniform(a,b)}$
+    $$
+    f(x) = \begin{cases}
+    \frac1{b-a} & a < x < b  \\
+    0 & x < a \t{ or } x > b  \\
+    \end{cases}
+    $$
+    \item
+    $X \sim \t{Exponential}(\lambda)$ ($\lambda > 0$)
+    $$
+    f(x) = \begin{cases}
+    \lambda e^{-\lambda x} & x > 0  \\
+    0 & \t{otherwise}
+    \end{cases}
+    $$
+\end{itemize}
+For a small $\delta > 0$, $\P(x < X \le x + \delta) \approx \delta \cdot f(x)$, and if $f(x_1) > f(x_2)$:
+$$
+\P(x_1 < X \le x_1 + \delta) > \P(x_2 < X \le x_2 + \delta)
+$$
+The value of $X$ is more likely to be around $x_1$ than $x_2$.
+
+\textbf{2.1.3 Integration of PDF} \\
+Consider a continuous random variable $T$ with PDF $f(t)$, there are    \\
+1. $f(x) \ge 0$ for all $t \in \R$;   \\
+2. $\int_{-\infty}^{\infty} f(t) \, dt = 1$;   \\
+3. $F(x) = \P(X \le x) = \int_{-\infty}^x f(t) \, dt$;  \\
+4. $\P(a < X \le b) = F(b) - F(a) = \int_a^b f(t) \, dt$;    \\
+5. Generally, $\P(X \in A) = \int_A f(t) \, dt$ for a set $A$.
+
+\textbf{2.1.4 Memoryless random variable} \\
+$X \sim \t{Exponential}(\lambda)$ with $\lambda > 0$ is a memoryless random variable as the past has no effects on its future.
+$$
+\P(X > x+a | X > a) = \P(X > x)
+$$
+\textbf{2.1.5 Expectation of continuous random variable}    \\
+By LOTUS, the definition of expectation of a continuous random variable is
+$$
+\E[g(X)] = \int_{-\infty}^{\infty} g(t) f(t) \, dt
+$$
+Expectation of some random variables $X$:
+\vspace{-14pt}
+\begin{center}
+\begin{tabular}{c | c}
+    Uniform($a,b$): $\frac12(a+b)$ & Exponential($\lambda$): $\frac1\lambda$
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+
+\textbf{2.1.6 Variance of continuous random variable}    \\
+Same to discrete variable, the variance is
+$$
+\t{Var}(X) = \E[X^2] - (\E[X])^2 = \int_{-\infty}^{\infty} (t-\mu_X)^2f(t) \, dt = \int_{-\infty}^{\infty} t^2f(t) \, dt - \mu_X^2
+$$
+Variance of some random variables $X$:
+\vspace{-14pt}
+\begin{center}
+\begin{tabular}{c | c}
+    Uniform($a,b$): $\frac1{12}(b-a)^2$ & Exponential$(\lambda)$: $\frac1{\lambda^2}$
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+
+\textbf{2.1.7 Standard normal random variable}   \\
+A continuous random variable $Z \sim \mathcal{N} (0,1)$ is standard normal random variable if its PDF is
+$$
+f(z) = \frac1{\sqrt{2\pi}} e^{-\frac{z^2}2}
+$$
+It gives the following properties:
+\vspace{-14pt}
+\begin{center}
+\begin{tabular}{c | c}
+    $\E[Z^{2k+1}] = 0$ where $k = 0,1,2,...$ & $\E[Z^2] = 1$ and thus $\t{Var}(Z) = 1$.
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+It is hard to find its CDF:
+$$
+\Phi(x) = \P(Z \le x) = \frac1{\sqrt{2\pi}} \int_{-\infty}^x e^{-\frac{u^2}2} \, du
+$$
+Phi function follows the properties below:
+\vspace{-14pt}
+\begin{center}
+\begin{tabular}{c | c | c | c}
+    $\lim_{x \to \infty} \Phi(x) = 1$ & $\lim_{x \to -\infty} \Phi(x) = 0$
+    & $\Phi(0) = \frac12$ & $\Phi(-x) = 1 - \Phi(x)$
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+
+\textbf{2.1.8 Normal random variable} \\
+$X \sim \mathcal{N} (\mu, \sigma^2)$ is normal variable as $X = \sigma Z + \mu$ where $Z \sim \mathcal{N} (0,1)$. The CDF is $F(x) = \Phi(\frac{x-\mu}\sigma)$, and thus its PDF is
+$$
+f(x) = \frac1{\sigma\sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+$$
+If $X \sim \mathcal{N} (\mu_x, \sigma^2_X)$ and $Y = aX+b$, then $Y \sim \mathcal{N} (a\mu_X+b, a^2\sigma_X^2)$.    \\
+A linear transformation of a normal random variable is itself a normal random variable.
+
+\textbf{2.2.0 Joint CDF}  \\
+With a non-negative function $f : \R^2 \rightarrow \R$ such that for any set $A \in \R^2$, the joint CDF is
+$$
+F(x,y) = \P(X \le x, Y \le y) = \int_c^d \int_{p(y)}^{q(y)} f(x,y) \, dxdy = \int_a^b \int_{h(x)}^{g(x)} f(x,y) \, dydx
+$$
+It follows the properties below:
+\vspace{-14pt}
+\begin{center}
+\begin{tabular}{c | c | c | c}
+   $F_X(x) = F_{XY}(x, \infty)$ & $F_Y(y) = F_{XY}(\infty, y)$
+   & $F(\infty, \infty) = 1$ & $F(-\infty,y) = F(x, -\infty) = 0$
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+Also, $\P(x_1 < X \le x_2, y_1 < Y \le y_2) = F(x_2, y_2) - F(x_1, y_2) - F(x_2,y_1) + F(x_1,y_1)$.
+
+\textbf{2.2.1 Joint PDF}    \\
+Similar to single random variable, the joint PDF is
+$$
+f(x,y) = \frac{\partial}{\partial x}\frac{\partial}{\partial y} F(x,y)
+$$
+For small positive $\delta_x$ and $\delta_y$, $\P(x < X \le x + \delta_x, y < Y \le y + \delta_y) \approx f_{XY}(x,y)\delta_x\delta_y$. \\
+The marginal PDF of $X$ in $\R_{XY}$ (i.e. $a \le x \le y \le b$) is 
+$$
+f(x) = \int^{b}_{x} f(x,y) \, dy
+$$
+The law of total probability:
+$$
+\P(A) = \int_{-\infty}^{\infty} \P(A | X = x) f(x) \, dx
+$$
+\textbf{2.2.2 Conditional PDF and CDF}  \\
+Given $A$ is the event that $a \le X \le b$, and thus $F_{X|A}(x) = \P(X \le x | A) = \frac{\P(a \le X \le x)}{\P(A)}$.
+$$
+F_{X|A}(x) = 
+\begin{cases}
+1 & x > b   \\
+\frac{F_X(x) - F_X(a)}{F_X(b) - F_X(a)} & a \le x < b   \\
+0 & \t{otherwise}
+\end{cases}
+$$
+The conditional PDF of $X$ given $Y = y$ is 
+$$
+f_{X|Y}(x|y) = \frac{f_{XY}(x,y)}{f_Y(y)} = \frac{f_{Y|X}(y|x)f_X(x)}{f_Y(y)}
+$$
+The conditional CDF of $X$ given $Y = y$ is 
+$$
+F_{X|Y}(x|y) = \P(X \le x | Y = y) = \int_{-\infty}^x f_{X|Y}(x|y) \, dx
+$$
+\textbf{2.2.3 Independent random variables (2)} \\
+The independence is also true for CDF.
+$$
+f(x,y) = f(x)f(y)
+$$
+It is equivalent to $f(x|y) = f(x)$.
+
+\textbf{2.2.4 Expectation with conditioning and independence (2)}   \\
+By LOTUS,  the expectation of $X$ given $y \in Y$ is
+$$
+\E[g(X)|Y=y] = \int_{-\infty}^{\infty} g(x)f(x|y) \, dx
+$$
+The law of total expectation:
+$$
+\E[X] = \int_{-\infty}^{\infty} \E[X|Y=y]f(y) \, dy
+$$
+Continuous random variable inherits the independence:
+\vspace{-14pt}
+\begin{center}
+\begin{tabular}{c | c}
+   $\E[f(X)|Y] = \E[f(X)]$ & $\E[f(X) \cdot g(Y)] = \E[f(X)] \cdot \E[g(Y)]$
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+
+\textbf{2.2.5 Convolution theorem}  \\
+The summation of independent random variables $Z = X + Y$ gives $f_Z(z)$ that is the convolution of the marginal PDFs.
+$$
+f_Z(z) = \int_{-\infty}^\infty f_{XY}(x, z- x) \, dx = \int_{-\infty}^\infty f_X(x)f_Y(z-x) \, dx
+$$
+
+\textbf{Markov's Inequality}    \\
+If $X$ is any non-negative random variable, for any $a > 0$,
+$$
+\P(X \ge a) \le \frac{\E[X]}a
+$$
+\textbf{Chebyshev's Inequality}    \\
+If $X$ is any random variable, for any $b > 0$,
+$$
+\P(|X - \E[X]| \ge b) \le \frac{\t{Var}[X]}{b^2}
+$$
+\textbf{Independent and Identically Distributed (IID)}  \\
+For IID random variables $X_1, X_2, ..., X_n$, a random variable $\overline{X} = \frac1n(X_1 + X_2 + ... + X_n)$ gives
+\vspace{-14pt}
+\begin{center}
+\begin{tabular}{c | c}
+   $\E[\overline{X}] = \E[X_i]$ & $\t{Var}(\overline{X}) = \frac{\t{Var}(X_i)}n$
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+\textbf{Weak Law of Large Numbers (WLLN)}   \\
+If $X_1, X_2, ..., X_n$ with a finite $\mu = \E[X_i] < \infty$ are IID, for any $\epsilon > 0$,
+$$
+\P\left(\left|\frac{X_1 + X_2 + ... + X_n}n - \mu\right| \ge \epsilon\right) \le \frac{\sigma^2}{n\epsilon^2}
+$$
+Thus, $\lim_{n \to \infty} \P(|\overline{X}-\mu| \ge \epsilon) = 0$.
+
+\textbf{Central Limit Theorem (CLT)}  \\
+Denote $\mu = \E[X_i]$ and $\sigma^2 = \t{Var}(X_i)$. Let $Z_n = \frac{\overline{X} - \mu}{\sigma / \sqrt{n}}$ as a standard normal random variable,  
+$$
+\lim_{n \to \infty} \P(Z_n \le z) = \Phi(z)
+$$
+CLT states that the sum of many IID random variable approximately holds normal distribution.
+
+\textbf{Lemma 1}    \\
+If $X_1, X_2,.., X_n$ are independent Bernoulli$(p)$ random variables, then $X = \sum_{i=1}^{n} X_i$ is a Binomial$(n, p)$ random variable.
+
+\textbf{Lemma 2}    \\
+$\E[f(X) \cdot g(Y) | X]$ is a random variable (a funciton of $X$). If $X = x$,
+$$
+\E[f(X) \cdot g(Y) | X = x] = \E[f(x) \cdot g(Y) | X = x] = f(x) \E[g(Y) | X = x]
+$$
+Expand to $x_i \in R_X$, it gives the rule "taking out what is known":
+$$
+\E[f(X) \cdot g(Y) | X] = f(X)\E[g(Y) | X]
+$$
+\textbf{Lemma 3}    \\
+(for any random variable) By the law of total expectation,
+$$
+\E[X] = \sum_{y_i \in R_Y} \E[X | Y = y_i]p_Y(y_i) = \sum_{y_i \in R_Y} g(y_i)p_Y(y_i) = \E[g(Y)] = \E[\E[X|Y]]
+$$
+\textbf{Lemma 4}  \\
+Cauchy-Schwarz Inequality:
+$$
+|\t{Cov}[X,Y]| \le \sqrt{\t{Var}[X]\t{Var}[Y]}
+$$
+Equivalently, it is $|\E[XY]| \le \sqrt{\E[X^2]\E[Y^2]}$, where equality holds iff $X = kY$ for some $k \in \R$.
+
+\textbf{Lemma 5}    \\
+The DeMoivre Laplace Limit Theorem is the normal approximation of $S_n = X_1 + X_2 + ... + X_n \sim \t{Binomial}(n,p)$, where $X_i$'s are independent Bernoulli$(p)$ random variables. By CLT,
+$$
+S_n^\prime = \frac{\frac1n(X_1 + X_2 + ... + X_n) - \mu}{\sigma / \sqrt{n}} = \frac{S_n - n\mu}{\sqrt n \sigma}
+$$
+where $\mu = \E[X_i] = p$ and $\sigma^2 = \t{Var}(X_i) = p(1-p)$. Given that $a \le S_n \le b$, therefore,
+$$
+\lim_{n \to \infty} \P(\frac{a - np}{\sqrt{np(1-p)}} \le \frac{S_n - np}{\sqrt{np(1-p)}} \le \frac{b - np}{\sqrt{np(1-p)}}) = \Phi(b_\mathcal{N}) - \Phi(a_\mathcal{N})
+$$
+$a_\mathcal{N}$ and $b_\mathcal{N}$ means normalized boundary. As $S_n$ is discrete (i.e. $\Z$), the continuity correction gives $a^\prime = a - \frac12$ and $b^\prime= b + \frac12$. Therefore, the required probability should be in form of 
+$$
+\P(a^\prime_\mathcal{N} < a_\mathcal{N} \le S^\prime \le b_\mathcal{N} < b^\prime_\mathcal{N}) \approx \Phi(b_\mathcal{N}^\prime) - \Phi(a^\prime_\mathcal{N})
+$$
+\textbf{Lemma 6}    \\
+To find PDF, suppose that $X$ is a continuous random variable and $g : \R \to \R$ is a strictly monotonic differentiable fucntion. Let $Y = g(X)$, 
+$$
+F_Y(y) = \P(Y \le y) = \P(g(X) \le y) = \P(X < g^{-1}(y)) = F_X(g^{-1}(y))
+$$
+Note that $g^{-1}$ is well defined so there exists a unique $x_1$ such that $g(x_1)=y$. Differentiable both sides,
+$$
+f_Y(y) = \frac{d}{dy}F_X(g^{-1}(y)) = F^\prime_X(x_1) \cdot \frac1{|g^\prime(g^{-1}(y))|} = \frac{f_X(x_1)}{|g^\prime(x_1)|} = f_X(x_1) \cdot \left|\frac{dx_1}{dy}\right|
+$$
+The interval is determined by $Y = g(X)$.
+
+\textbf{Lemma 7}    \\
+The sum of two independent normal random variable is a normal variable with mean $\mu_X+\mu_Y$ and variance $\sigma^2_X+\sigma^2_Y$ (i.e. $X + Y \sim \mathcal{N} (\mu_X+\mu_Y, \sigma^2_X+\sigma^2_Y)$).
+
+\textbf{Lemma 8}    \\
+1. Write the random value of interest $Y$ as the sum of IID random variables $X_i$'s.   \\
+2. $\E[Y] = n\mu$ and $\t{Var}(Y) = n\sigma^2$ where $\mu = \E[X_i]$ and $\sigma^2 = \t{Var}(X_i)$. \\
+3. Given that $\frac{Y-\E[Y]}{\sqrt{\t{Var}(Y)}} = \frac{Y-n\mu}{\sqrt n \sigma}$, by CLT,
+\vspace{-10pt}
+$$
+\P(y_1 \le Y \le y_2) \approx \Phi(\frac{y_2-n\mu}{\sqrt n \sigma}) - \Phi(\frac{y_1-n\mu}{\sqrt n \sigma})
+$$
+\textbf{Example 1}    \\
+$X$ and $Y$ are independent random variables and share the same PMF. If $Z = X + Y$, $\E[X] = \E[Y] = 2.5$ and $\E[X^2] = \E[Y^2] = 7.5$, find $\E[Z^2]$. \\
+Although they hold the same PMF, $X \neq Y$ and thus $\E[Z^2] = \E[(X+Y)^2] \neq \E[(2X)^2]$.   \\
+Also, the variable is not independent to itself (i.e. $\E[X^2] \neq \E[X]\E[X]$). Therefore,
+$$
+\E[Z^2] = \E[X^2] + 2\E[X]\E[Y] + \E[Y^2] = 2 \x 7.5 + 2 \x 2.5^2 = 27.5
+$$
+To find variance of sum of independent random variables, $\t{Var}(Z) = \t{Var}(X) + \t{Var}(Y)$ is recommended.
+
+\textbf{Example 2}  \\
+Suppose $Y \sim \t{Binomial}(50,0.1)$, Find $\E[e^Y]$.  \\
+Note that $Y = Y_1 + Y_2 + ... + Y_{50}$ where they are independent $Y_i \sim \t{Binomial}(1, 0.1)$. Therefore,
+\Eq{
+    \E[e^Y] \= \E[e^{Y_1 + Y_2 + ... _+ Y_{50}}] =\E[e^{Y_1} \x e^{Y_2} \x ... \x e^{Y_{50}}]   \\
+    \= \E[e^{Y_1}] \x \E[e^{Y_2}] \x ... \x \E[e^{Y_{50}}] = (0.9 + 0.1 e)^{50}
+}
+
+\textbf{Example 3}  \\
+Let $X$ and $Y$ are independent random variables.   \\
+If $\t{Var}(2X-Y) = 6$ and $\t{Var}(X+2Y) = 9$, find $\t{Var}(X+Y)$.  \\
+To tackle with variances, the coefficients of random variable is always taken out first. Thus,
+$$
+\begin{cases}
+    4\t{Var}(X) + \t{Var}(Y) = 6    \\
+    \t{Var}(X) + 4\t{Var}(Y) = 9
+\end{cases}
+$$
+Thus, $\t{Var}(X+Y) = \t{Var}(X) + \t{Var}(Y) = 1 + 2 = 3$.
+
+\textbf{Example 4}  \\
+if $f_X(x) = x^2(2x+\frac23)$ for $(0,1]$. find $\t{Var}(Y)$ if $Y = \frac2X + 4$.
+\Eq{
+    \t{Var}(Y) \= 4\t{Var}(\frac1X) = 4\E[\frac1{X^2}] - 4(\E[\frac1X])^2    \\
+    \= 4\int_0^1 (2x+\frac32) \, dx - 4\int_0^1 x(2x+\frac32) \, dx = \frac{71}{36}
+}
+\textbf{Example 5}    \\
+Let $X \sim \t{Uniform}(0,1)$ and $Y = e^X$. Note that $R_Y \in [1,e]$, to find CDF,
+$$
+F_Y(y) = \P(Y \le y) = \P(e^X \le y) = \P(X\le \ln y) = F_X(\ln y) = \ln y
+$$
+where $X \sim \t{Uniform}(0,1)$ and $0 \le \ln y \le 1$.  \\
+Therefore,
+$$
+    F_Y(y) = \begin{cases}
+    0 & t < 1  \\
+    \ln y & 1 \le t \le e  \\
+    1 & t > e
+    \end{cases}
+$$
+\textbf{Example 6}    \\
+Given $f_X(x) = \frac12 e^{-|x|}$ for $x \in \R$, find CDF of $Y$ if $Y=X^2$.   \\
+Note that $R_Y = [0,\infty)$,
+\Eq{
+    F_Y(y) \= \P(Y \le y) = \P(X^2 \le y)  \\
+    \= \P(-\sqrt{y} \le X \le \sqrt{y}) = \int_{-\sqrt{y}}^{\sqrt{y}} \frac12 e^{-|x|} \, dx    \\
+    \= 1 - e^{-\sqrt{y}}
+}
+\textbf{Example 7}   \\
+Let $X \sim \t{Uniform}(-\frac{\pi}{2}, \pi)$ and $Y = \sin (X)$. Find $f_Y(y)$.    \\
+Although $g(X)$ is not monotone, it can be divided to monotone regions. By \textbf{Lemma 6}, there are solutions $x_1 = \arcsin(y)$ and $x_2 = \pi - x_1$ for $y \in (0,1)$ while only $x_1$ is in $y \in (-1,0)$.  \\
+For $y \in (0,1)$,
+\Eq{
+    f_Y(y) \= \frac{f_X(x_1)}{|g^\prime(x_1)|} + \frac{f_X(x_2)}{|g^\prime(x_2)|} = \frac{\arcsin(y)}{|\cos(\arcsin(y))|} + \frac{\pi - \arcsin(y)}{|\cos(\pi-\arcsin(y))|}  \\
+    \= 2 \x \frac{2}{3\pi\sqrt{1-y^2}} = \frac{4}{3\pi\sqrt{1-y^2}}
+}
+Similar for $y \in (-1,0)$, $f_Y(y) = \frac{2}{3\pi\sqrt{1-y^2}}$.
+\end{document}

@@ -1,0 +1,537 @@
+\documentclass{template_Eng}
+
+\usepackage{calc}
+\newcounter{Angle}
+\tikzstyle{vertex}=[circle, draw, inner sep=0pt, minimum size=6pt]
+\newcommand{\vertex}{\node[vertex]}
+\usetikzlibrary{decorations.markings}
+
+\usepackage{nicematrix}
+
+\usepackage{makecell}
+
+\begin{document}
+
+\large
+
+\begin{center}
+    \textbf{\underline{\huge ENGG2440 Discrete Mathematics for Engineer}}
+\end{center}
+
+\textbf{Shortcut expression}
+$$\begin{matrix}
+    \sum_{k=1}^n k^2 = \frac16n(n+1)(2n+1)
+    & \sum_{k=1}^n k^3 = \frac14n^2(n+1)^2
+    & \sum_{i=0}^n ar^i = \frac{a(1-r^{n+1})}{1-r}
+\end{matrix}$$
+\textbf{Guess-verify method}    \\
+Given that $S_n = \sum_{k=1}^{bn} p(n)$ where it is polynomial with degree $m$. \\
+Thus, it is believed that $S_n \le bn \cdot n^m$.   \\
+After setting up a system of equations. It is neccessary to prove the proposition by induction. 
+
+\textbf{Homogeneous recurrence} \\
+A homogeneous recurrence is defined as
+$$
+T(n) = a_1T(n-1) + a_2T(n-2) + ... + a_dT(n-d)
+$$
+The characteristic equation of $T(n)$ is defined as
+$$
+x^d = a_1x^{d-1} + a_2x^{d-2} + ... + a_{d-1}x + a_d
+$$
+Denote $r_1,r_2,r_3,...r_n$ as the roots of the characterisitc equation.
+\begin{itemize}[noitemsep,topsep=-5pt]
+    \item
+    If $r_1,r_2,r_3,...r_n$ are all distinct, the candidate function of $T(n)$ is
+    $$
+    T^\prime(n) = \alpha_1 r_1^n + \alpha_2 r_2^n + \alpha_3 r_3^n + ... + \alpha_n r_n^n
+    $$
+    where $\alpha_i \in \R$.
+    \item
+    If $r_1, r_2, r_3, ..., r_i$ are repeated w.r.t. multiplicity $m_1, m_2, m_3, ..., m_i$.  \\
+    For each root, there are $\sum_{j=1}^{m_i} T_{\t{root},j}^\prime$
+    $$
+    \begin{matrix}
+    T^\prime_{1,1} = r_1^n & T^\prime_{1,2} = nr_1^n & \cdots & T^\prime_{1,m_1} = n^{m_1-1}r_1^n    \\
+    T^\prime_{2,1} = r_2^n & T^\prime_{2,2} = nr_2^n & \cdots & T^\prime_{2,m_2} = n^{m_2-1}r_2^n    \\
+    \vdots & \vdots & \ddots & \vdots\\
+    T^\prime_{i,1} = r_i^n & T^\prime_{i,2} = nr_i^n & \cdots & T^\prime_{i,m_i} = n^{m_i-1}r_i^n    \\
+    \end{matrix}
+    $$
+    Thus, the candidate function of $T(n)$ is
+    $$
+    T^\prime(n) = \sum_{j=1}^t \sum_{k=1}^{m_j} \alpha_{j,k} T^\prime_{j, k}
+    $$
+    where $j$ and $k$ mean to root and multiplicity respectively.
+\end{itemize}
+\textbf{The last step:} Determine $\alpha_i$ by bound cases.
+
+\newpage
+
+\textbf{Inhomogeneous recurrence}   \\
+It is defined as
+$$
+T(n) = T_h(n) + \sum_i F_i(n)
+$$
+$F_i(n)$ with $b_t \in \R$ is generalized as 
+$$
+F_i(n) = (b_0+b_1n+b_2n^2+...+b_tn^t)s_i^n
+$$
+Each $F_i(n)$ gives a corresponding particular solution function $P_i(n)$. \\
+Let $P_i(n) = q(n)s_i^n$, where $q(n)$ is a polynomial and $s_i \in \R$.
+
+\begin{itemize}[noitemsep,topsep=-5pt]
+    \item 
+    If $s_i$ is a root of characterisitc equation with multiplicity $m$,
+    $$
+    P_i(n) = n^m(b_0 + b_1n + b_2n^2 + ... + b_t n^t)s_i^n
+    $$
+    \item
+    If $s_i$ is not a root of characterisitc equation,
+    $$
+    P_i(n) = (b_0 + b_1n + b_2n^2 + ... + b_t n^t)s_i^n
+    $$
+\end{itemize}
+where $b_i \in \R$.    \\
+Determination of $b_i$: $P_i(n)$ should satisfy the yield of $T(n)$ and gives
+$$
+P_i(n) = a_1P_i(n-1) + a_2P_i(n-2) + ... + a_dP_i(n-d) + F_i(n)
+$$
+Repeat above process as $i = 1, 2, 3,...$   \\
+\textbf{The last step:} Determine $\alpha_i$ by bound cases.
+
+\textbf{Asymptotics}    \\
+\begin{itemize}[noitemsep,topsep=-5pt]
+    \item
+    Definition 1: $f(x) = O(g(x))$ if there exists $c, x_0 \in \R^+$ such that for all $x \ge x_0$,
+    $$
+    f(x) \le c \cdot g(x)
+    $$
+    \item
+    Definition 2: $f(x) = \Omega(g(x))$ if there exists $c, x_0 \in \R^+$ such that for all $x \ge x_0$,
+    $$
+    f(x) \ge c \cdot g(x)
+    $$
+    \item
+    Definition 3: $f(x) = \Theta(g(x))$ if
+    $$
+    f(x) = O(g(x)) = \Omega(g(x))
+    $$
+    \item
+    Definition 4: $f(x) = o(g(x))$ if
+    $$
+    \lim_{x \to \infty} \frac{f(x)}{g(x)} = 0
+    $$
+    \item
+    Definition 5: $f(x) = \omega(g(x))$ if
+    $$
+    \lim_{x \to \infty} = \frac{g(x)}{f(x)} = 0
+    $$
+    \item
+    Alternative deifnition of $f(x) = O(g(x))$:
+    $$
+    \limsup_{x \to \infty} \frac{f(x)}{g(x)} < \infty
+    $$
+    \item
+    Alternative deifnition of $f(x) = \Omega(g(x))$:
+    $$
+    \limsup_{x \to \infty} \frac{f(x)}{g(x)} > 0
+    $$
+\end{itemize}
+Note: For every function, positive value should be considered.
+
+\newpage
+
+\textbf{Properties for asymptotics}
+\begin{itemize}[itemsep=5pt,topsep=-5pt]
+    \item
+    Transitivity: $\{f = \Pi (h) : f = \Pi(g) \wedge g = \Pi(h)\}$
+    \item
+    Rule of sums: $f + g = \Pi(\max\{f, g\})$
+    \item
+    Rule of products: $f_1 \cdot f_2 = \Pi(g_1 \cdot g_2)$
+    \item
+    Transpose symmetry: $f = O(g) \Leftrightarrow g = \Omega(f)$ and $f = o(g) \Leftrightarrow g = \omega(f)$
+    \item
+    Reflexivity: $f = \Pi(f)$
+    \item
+    Symmetry: $f = \Theta(g) \Leftrightarrow g = \Theta(f)$
+\end{itemize}
+where $\Pi = O, \Omega, o, \omega, \Theta$.
+
+% \textbf{Set}    \\
+% Definition 1: A set is a collection of elements without duplicates. \\
+% Definition 2: The cardinality of a set means the number of elements (i.e. $|S|$).   \\
+% Definition 3: $\emptyset$ means set with no elements.   \\
+% Definition 4: $A \cup B$ is union, $A \cap B$ is intersection.  \\
+% Definition 5: A partition of $S$ is a collection of $m$ subsets of $S$ without overlapping.
+
+\textbf{Counting principle}
+\begin{itemize}[noitemsep,topsep=-5pt]
+    \item
+    Addition principle: if a partition of $S$ into $m$ parts is given,
+    $$
+    |S| = |S_1| + |S_2| + ... + |S_m|
+    $$
+    \item
+    Multiplication principle: if there are $n$ actions, and each action gives $p_i$ possible outcomes, the total number of ordered sequences (action$\rightarrow$outcomes) is
+    $$
+    |S| = p_1 \x p_2 \x ... \x p_n
+    $$
+    \item
+    Subtraction principle: the complement of $A \subseteq S$ is $\tilde{A}$, and thus
+    $$
+    |S| = |A| + |\tilde{A}|
+    $$
+    \item
+    Division principle: if $S$ is partitioned into $k$ equal-sized parts $p$,
+    $$
+    k = \frac{|S|}{|p|}
+    $$
+\end{itemize}
+\textbf{Pigeonhole principle}   \\
+It states that at least one box has at least $\lceil\frac{n}{k}\rceil $ objects if $n$ objects are placed into $k$ boxes.
+
+\textbf{Binomial coefficient identity}
+$$
+\begin{matrix}
+\binom{n}{r} = \binom{n}{n-r}  & \sum_{i=0}^n \binom{n}{i} = 2^n & \sum_{i=0}^n (-1)^i \binom{n}{i} = 0 \\
+\sum_{i\ge0} \binom{n}{2i} = \sum_{i\ge0} \binom{n}{2i+1} = 2^{n-1} & \sum_{k=0}^n \binom{a+k}{k} = \binom{a+n+1}{n} & \sum_{i=0}^m \binom{n+i}{n} = \binom{n+m+1}{n+1}
+\end{matrix}
+$$
+\textbf{Binomial theorem}
+$$
+(x+y)^n = \sum_{k=0}^n \binom{n}{k} x^ky^{n-k}
+$$
+\textbf{Multinomial theorem}
+$$
+(x_1 + x_2 + ... + x_m)^n = \sum_{k_1,k_2,...,k_m \ge 0,k_1+k_2+...+k_m=n} \binom{n}{k_1,k_2,...,k_m}x_1^{k_1} \cdot x_2^{k_2} \cdot ... \cdot x_m^{k_m}
+$$
+
+\newpage
+
+\textbf{Attributes of a graph}  \\
+Let $e$ be an edge connects vertices $u$ and $v$,
+\begin{itemize}[itemsep=5pt,topsep=-5pt]
+    \item
+    $e$ is incident with $u$ and $v$.
+    \item
+    $u$ and $v$ are the endpoints of $e$;
+    \item
+    $u$ and $v$ are adjacent (neighbours).
+    \item
+    If $u = v$, $e$ is a loop.
+    \item
+    The degree of a vertex is the number of edges incident with it, and a loop counts twice.
+\end{itemize}
+\textbf{Handshaking theorem}    \\
+Let $G = (V, E)$ be an undirected graph with $|E|$ edges,
+$$
+\sum_{v_i \in V} \t{deg}(v) = 2|E|
+$$
+It means each edge must contribute twice to the sum of degree.  \\
+An undirected graph has an even number of vertices of odd degree.
+
+\textbf{Properties of graph}
+\begin{itemize}[itemsep=5pt,topsep=-5pt]
+    \item
+    A simple path in $G$ is either a single vertex or an ordered list of distint vertices.
+    \item
+    A cycle in $G$ is a path $k_0-k_1-...-k_i$ such that $k_0 = k _i$ for $k \ge 3$. A graph without cycle is acyclic.
+    \item
+    A graph is connected when there is always a way from initial vertice to target vertice.
+    \item
+    A connected and acyclic graph is a tree. A leaf of a tree is a vertex of degree 1. It satisfies $|V| = |E| + 1$.
+    \item
+    A complete graph with $n$ vertices $K_n$ is a simple graph that every pair of vertices has one edge.
+    \item
+    An n-cube $Q_n$ is a graph consists of $2^n$ vertices, each representing a distinct n-bit name. For vertices which their string differ in exactly 1 bit position should do connection.
+\end{itemize}
+
+{
+\centering
+\begin{tabular}{c | c | c | c}
+    \small Connected graph with cycle & \small Tree graph & \small Complete graph & \small $Q_4$ cube graph \\
+    \hline
+\begin{tikzpicture}[font=\small, label distance=-3pt]
+    \vertex (1) at (18:0.5) [label=18:$1$] {};
+	\vertex (2) at (90:0.51) [label=90:$2$] {};
+	\vertex (3) at (162:0.5) [label=162:$3$] {};
+	\vertex (4) at (234:0.5) [label=234:$4$] {};
+	\vertex (5) at (306:0.5) [label=306:$5$] {};
+	\path 
+ 		(1) edge (2)
+ 		(1) edge (3)
+ 		(1) edge (4)
+ 		(1) edge (5)
+ 		(2) edge (3)
+ 		(2) edge (4)
+	; 
+\end{tikzpicture} & \begin{tikzpicture}[font=\small, label distance=-3pt]
+    \vertex (x) at (0,0) [label=left:$x$] {};  
+	\vertex (w) at (-0.5,0.5) [label=above:$w$] {};
+	\vertex (z) at (-0.5,-0.5) [label=right:$z$] {};
+    \vertex (y) at (0.5,0) [label=right:$y$] {};
+    \vertex (v) at (0,1) [label=above:$v$] {};
+	\path
+		(w) edge (x)
+        (x) edge (z)
+        (x) edge (y)
+        (w) edge (v)
+	;
+\end{tikzpicture} & \begin{tikzpicture}[font=\small, label distance=-3pt]
+    \vertex (a) at (18:0.5) [label=18:$a$] {};
+	\vertex (b) at (120:0.75) [label=120:$b$] {};
+	\vertex (c) at (180:0.5) [label=180:$c$] {};
+	\vertex (d) at (270:0.5) [label=270:$d$] {};
+	\path 
+ 		(a) edge (b)
+ 		(a) edge (c)
+ 		(a) edge (d)
+ 		(b) edge (c)
+        (b) edge (d)
+        (c) edge (d)
+	;
+\end{tikzpicture} & \begin{tikzpicture}[font=\small, label distance=-3pt]
+    \vertex (a) at (0,1) [label=above:$111$]{};
+    \vertex (b) at (0,0) [label=below:$101$]{};
+    \vertex (c) at (-1,0) [label=below:$100$]{};
+    \vertex (d) at (-1,1) [label=above:$110$]{};
+    \vertex (f) at (-1.4,0.8) [label=above:$010$]{};
+    \vertex (g) at (-0.4,0.8) [label=above:$011$]{};
+    \vertex (h) at (-0.4,-0.2) [label=below:$001$]{};
+    \vertex (i) at (-1.4,-0.2) [label=below:$000$]{};
+
+    \path
+        (d) edge (f)
+        (d) edge (a)
+        (a) edge (g)
+        (g) edge (f)
+        (g) edge (h)
+        (f) edge (i)
+        (a) edge (b)
+        (b) edge (h)
+        (b) edge (c)
+        (c) edge (d)
+        (c) edge (i)
+        (i) edge (h)
+    ;
+\end{tikzpicture}
+\end{tabular}
+\par}
+
+\textbf{Bipartite graph}    \\
+Vertices from a bipartite graph can be divided to two disjoint independent sets $U$ and $V$ such that every edge connects a vertex in $U$ to one in $V$.    \\
+\vspace{-12pt}
+\[
+\begin{tabular}{c | c}
+    \small Bipartite graph & \small Non-bipartite graph    \\
+    \hline
+    \begin{tikzpicture}
+    \vertex (a) at (0:0.75) {};
+    \vertex (b) at (60:0.75) {};
+    \vertex (c) at (120:0.75) {};
+    \vertex (d) at (180:0.75) {};
+    \vertex (e) at (240:0.75) {};
+    \vertex (f) at (300:0.75) {};
+    \path
+        (a) edge (b)
+        (b) edge (c)
+        (c) edge (d)
+        (d) edge (e)
+        (e) edge (f)
+        (f) edge (a)
+    ;
+\end{tikzpicture} \begin{tikzpicture}[font=\small, label distance=-3pt]
+    \vertex (a) at (-2,0.5) [label=above:$a$] {};
+    \vertex (b) at (-1,0.5) [label=above:$b$] {};
+    \vertex (c) at (0,0.5) [label=above:$c$] {};
+    \vertex (d) at (1,0.5) [label=above:$d$] {};
+    \vertex (e) at (2,0.5) [label=above:$e$] {};
+    \vertex (1) at (-1,-0.5) [label=below:1] {};
+    \vertex (2) at (0,-0.5) [label=below:2] {};
+    \vertex (3) at (1,-0.5) [label=below:3] {};
+    \path
+        (b) edge (3)
+        (a) edge (1)
+        (d) edge (3)
+        (3) edge (e)
+        (1) edge (c)
+        (c) edge (2)
+        (2) edge (d)
+    ;
+\end{tikzpicture} & \begin{tikzpicture}
+    \vertex (x) at (1.5,1) {};
+    \vertex (y) at (-0.5,0.5) {};
+    \vertex (z) at (0.5,2) {};
+    \path
+        (x) edge (y)
+        (y) edge (z)
+        (z) edge (x)
+    ;
+\end{tikzpicture}
+\end{tabular}
+\]
+Equivalently, a bipartite graph is a graph that does not contin any odd-length cycles.  \\
+No adjacent vertices in a simple bipartite graph get same colors.
+
+\textbf{Graph isomorphism}  \\
+Graph $G = (V,E)$ and $H = (U,F)$ are isomorphic if there exists a bijection $f: V\rightarrow U$ such that
+$$
+v_i - v_j \Leftrightarrow f(v_i)-f(v_j)
+$$
+\vspace{-12pt}
+\[
+\begin{tabular}{c | c | c}
+    Graph $G$ & Graph $H$ & bijection   \\
+    \hline
+\makecell{\begin{tikzpicture}[font=\small, label distance=-3pt]
+    \vertex (a) at (-0.5,1.5) [label=left:a]{};
+    \vertex (b) at (-0.5,0.5) [label=left:b]{};
+    \vertex (c) at (-0.5,-0.5) [label=left:c]{};
+    \vertex (d) at (-0.5,-1.5) [label=left:d]{};
+    \vertex (g) at (0.5,1.5) [label=right:g]{};
+    \vertex (h) at (0.5,0.5) [label=right:h]{};
+    \vertex (i) at (0.5,-0.5) [label=right:i]{};
+    \vertex (j) at (0.5,-1.5) [label=right:j]{};
+    \path
+        (a) edge (g)
+        (a) edge (h)
+        (a) edge (i)
+        (b) edge (h)
+        (b) edge (g)
+        (b) edge (j)
+        (c) edge (g)
+        (c) edge (i)
+        (c) edge (j)
+        (d) edge (h)
+        (d) edge (i)
+        (d) edge (j)
+    ;
+\end{tikzpicture}} & \makecell{\begin{tikzpicture}[font=\small, label distance=-3pt]
+    \vertex (1) at (-1, 1) [label=above:1]{};
+    \vertex (2) at (1, 1) [label=above:2]{};
+    \vertex (3) at (1, -1) [label=below:3]{};
+    \vertex (4) at (-1, -1) [label=below:4]{};
+    \vertex (5) at (-0.5,0.5) [label=above:5]{};
+    \vertex (6) at (0.5,0.5) [label=above:6]{};
+    \vertex (7) at (0.5,-0.5) [label=below:7]{};
+    \vertex (8) at (-0.5,-0.5) [label=below:8]{};
+    \path
+        (1) edge (2)
+        (2) edge (3)
+        (3) edge (4)
+        (4) edge (1)
+        (1) edge (5)
+        (5) edge (6)
+        (6) edge (7)
+        (7) edge (8)
+        (8) edge (5)
+        (8) edge (4)
+        (7) edge (3)
+        (6) edge (2)
+    ;
+\end{tikzpicture}} &
+\makecell{
+    $f(a) = 1$ $f(b) = 6$ \\ $f(c) = 8$ $f(d) = 3$\\
+$f(g) = 5$ $f(h) = 2$ \\ $f(i) = 4$ $f(j) = 7$
+}
+\end{tabular}
+\]
+
+\textbf{Euler path and circuit} \\
+A Euler path contains each edge exactly once. The path has a cycle is the Euler circuit.
+For example, "6-2-3-4-1-2-5-1-6" is a Euler circuit.
+\vspace{-12pt}
+\[\begin{tikzpicture}[font=\small, label distance=-3pt,
+    every edge/.style={
+    draw,
+    postaction={decorate,
+                decoration={markings,mark=at position 0.5 with {\arrow{>}}}
+               }
+    }]
+    \vertex (1) at (-1, 1) [label=above:1] {};
+    \vertex (2) at (-1, -1) [label=below:2] {};
+    \vertex (3) at (1, -1) [label=below:3] {};
+    \vertex (4) at (1, 1) [label=above:4] {};
+    \vertex (5) at (0,0) [label=above:5] {};
+    \vertex (6) at (-2,0) [label=left:6] {};
+
+    \path
+        (1) edge (6)
+        (1) edge (2)
+        (2) edge (3)
+        (3) edge (4)
+        (1) edge (4)
+        (6) edge (2)
+        (2) edge (5)
+        (5) edge (1)
+    ;
+\end{tikzpicture}\]
+A connected graph $G$ has an Euler circuit $\Leftrightarrow$ Each vertex of $G$ has even degree.
+
+\textbf{Graph representation}
+\[
+\begin{tabular}{c | c | c}
+    Undirected graph & Adjacency matrix & Adjacency list   \\
+    \hline
+    \makecell{\begin{tikzpicture}
+	\vertex (c1) at (352:1) [label=above:$c_{1}$]{};
+	\vertex (c2) at (103:1) [label=above:$c_{2}$]{};
+	\vertex (c3) at (154:1) [label=left:$c_{3}$]{};
+	\vertex (c4) at (206:1) [label=left:$c_{4}$]{};
+	\path 
+		(c4) edge (c2)
+		(c4) edge (c3)
+		(c2) edge (c3)
+		(c1) edge (c2)
+		(c1) edge (c3)
+	;
+\end{tikzpicture}} & \makecell{$\begin{bNiceMatrix}[first-row,first-col]
+        & c_1 & c_2 & c_3 & c_4 \\
+    c_1 & 0   & 1   & 1   & 0   \\
+    c_2 & 1   & 0   & 1   & 1   \\
+    c_3 & 1   & 1   & 0   & 1   \\
+    c_4 & 0   & 1   & 1   & 0
+\end{bNiceMatrix}$} & 
+    \makecell[l]{
+    $\fbox{$c_1$}\rightarrow\fbox{$c_2$}\rightarrow\fbox{$c_3$}$    \\
+    $\fbox{$c_2$}\rightarrow\fbox{$c_1$}\rightarrow\fbox{$c_3$}\rightarrow\fbox{$c_4$}$ \\
+    $\fbox{$c_3$}\rightarrow\fbox{$c_1$}\rightarrow\fbox{$c_2$}\rightarrow\fbox{$c_4$}$ \\
+    $\fbox{$c_4$}\rightarrow\fbox{$c_2$}\rightarrow\fbox{$c_3$}$
+    }
+    \\
+    \hline
+    Access: & $O(|V|^2)$ & $O(|V|+|E|)$
+    \\
+    Insert/Delete: &  $O(1)$ & $O(|E|)$
+\end{tabular}
+\]
+
+\newpage
+
+\textbf{Example 1}  \\
+Find the closed form of $S = \sum_{i=0}^n \sum_{j=i}^n \binom{j}{i}$.   \\
+First, write some items down as each row represents a single sum.
+$$\begin{bNiceMatrix}[first-col]
+    \sum_{j=0}^n &  \binom{0}{0}  & \binom{1}{0}   & \binom{2}{0}   & \cdots  & \binom{n}{0}   \\
+    \sum_{j=1}^n &  \binom{1}{1}  & \binom{2}{1}   & \cdots   & \binom{n}{1}    &    \\
+    \vdots & \cdots   & \cdots   &  \iddots  &    \\
+    \sum_{j=n-1}^n & \binom{n-1}{n-1}   & \binom{n}{n-1}   &    &   \\
+    \sum_{j=n}^n & \binom{n}{n}   &    &    & 
+\end{bNiceMatrix}$$
+ Then, transpose it. The shape should make $\sum_{i=0}^n \binom{n}{i} = 2^n$ be easier to acheive.
+$$\begin{bmatrix}
+    \binom{0}{0}    &   \\
+    \binom{1}{0}    & \binom{1}{1}    \\
+    \binom{2}{0}    & \binom{2}{1}  &   \binom{2}{2}    \\
+    \vdots  & \vdots    & \vdots    & \ddots    \\
+    \binom{n}{0}    & \binom{n}{1}  & \binom{n}{2}  & \cdots    & \binom{n}{n}
+\end{bmatrix}$$
+In this case, read it from up to bottom. Therefore,
+$$
+S = \sum_{j=0}^n\sum_{i=0}^j \binom{j}{i}
+$$
+
+
+
+\end{document}

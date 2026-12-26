@@ -1,0 +1,910 @@
+\documentclass{template_Eng}
+
+\def\P{\mathbb{P}}
+\def\E{\mathbb{E}}
+\def\B{\mathbb{B}}
+\def\G{\Gamma}
+\def\a{\alpha}
+\def\b{\beta}
+\begin{document}
+
+\large
+
+\begin{center}
+    \textbf{\underline{\huge ENGG2780 Statistic for Engineer}}
+\end{center}
+
+\textbf{Discrete random variable}
+\begin{itemize}[noitemsep,topsep=-5pt]
+    \item
+    Binomial($n,p$): \textbf{the number of successes} over \textbf{$n$ independent trials}, each with a success probability $p$.
+    $$
+    p(k) = \P(X = k) = {n \choose k} p^k (1-p)^{n-k}
+    $$
+    \item 
+    Geometric($p$): \textbf{the first time success} over \textbf{a series of independent trials}, each with a success probability $p$.
+    $$
+    p(k) = \P(X = k) = p(1-p)^{k-1}
+    $$
+    \item 
+    Bernoulli($p$) models the random events with \textbf{only two possible outcomes}.
+    \item
+    Poisson($\lambda$) depicts \textbf{a larger number of independent trials} while the expected number of successes remains small.
+    $$
+    p(k) = \P(X = k) = e^{-\lambda} \frac{\lambda^k}{k!}
+    $$
+\end{itemize}
+The definition of CDF:
+\vspace{-16pt}
+\begin{center}
+    \begin{tabular}{c | c}
+    $\P(a < X \le b) = F(b) - F(a) = \P(X \le b) - \P(X \le a)$ &
+    $\P(X < k) = \P(X \le k) - \P(X = k)$
+    \end{tabular}
+\end{center}
+\vspace{-14pt}
+
+\textbf{CDF and PDF of continuous random variable}
+\begin{itemize}[noitemsep,topsep=-5pt]
+    \item
+    $\t{Uniform}(a, b)$ for $x \in [a, b]$
+    \begin{center}
+        \begin{tabular}{c | c}
+        $F(x) = \P(X \le x) = \frac{x-a}{b-a}$
+        & $f(x) = \frac1{b-a}$
+        \end{tabular}
+    \end{center}
+    \item
+    $\t{Exponential}(\lambda)$: it models the time $T$ elapsed between events. $\lambda = \frac1T$ is the "frequency".
+    \begin{center}
+    \begin{tabular}{c | c}
+    $F(x) = \P(X \le x) = 1-e^{-\lambda x}$   &
+    $f(x) = \lambda e^{-\lambda x}$
+    \end{tabular}
+    \end{center}
+\end{itemize}
+The integration of PDF follows below:
+\vspace{-14pt}
+\begin{center}
+    \begin{tabular}{c | c}
+    $\int_{-\infty}^{\infty} f(t) \, dt = 1$ & $F(x) = \P(X \le x) = \int_{-\infty}^x f(t) \, dt$ \\
+    \hline
+    $f(x) \ge 0$ for all $t \in \R$ & $\P(a < X \le b) = F(b) - F(a) = \int_a^b f(t) \, dt$
+    \end{tabular}
+\end{center}
+\vspace{-14pt}
+The CDF of $F_{X|a \le X \le b}(x)$ is $\frac{F(x) - F(a)}{F(b) - F(a)}$.   \\
+Joint CDF follows below:
+\vspace{-14pt}
+\begin{center}
+\begin{tabular}{c | c | c | c}
+   $F_X(x) = F_{XY}(x, \infty)$ & $F_Y(y) = F_{XY}(\infty, y)$
+   & $F(\infty, \infty) = 1$ & $F(-\infty,y) = F(x, -\infty) = 0$
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+Also, $\P(x_1 < X \le x_2, y_1 < Y \le y_2) = F(x_2, y_2) - F(x_1, y_2) - F(x_2,y_1) + F(x_1,y_1)$.
+
+\textbf{Normal and standard normal}   \\
+PDF of $X \sim \mathcal{N} (\mu, \sigma^2)$ is
+$$
+f(x) = \frac1{\sigma\sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+$$
+Phi function follows the properties below:
+\vspace{-14pt}
+\begin{center}
+    \begin{tabular}{c | c | c | c}
+    $\lim_{x \to \infty} \Phi(x) = 1$ & $\lim_{x \to -\infty} \Phi(x) = 0$
+    & $\Phi(0) = \frac12$ & $\Phi(-x) = 1 - \Phi(x)$
+    \end{tabular}
+\end{center}
+\vspace{-14pt}
+If $X \sim \mathcal{N} (\mu_X, \sigma^2_X)$ and $Y = aX+b$, then $Y \sim \mathcal{N} (a\mu_X+b, a^2\sigma_X^2)$.    \\
+If $X \sim \mathcal{N} (\mu_X, \sigma^2_X)$ and $Y \sim \mathcal{N} (\mu_Y, \sigma^2_Y)$ are independent, then $X + Y \sim \mathcal{N} (\mu_X+\mu_Y, \sigma^2_X + \sigma^2_Y)$.
+
+\textbf{Conditioning and the law of total probability}  \\
+    The law of total probability gives
+    $$
+    \P(X \in A) = \sum_{y_i \in R_Y} \P(X \in A, Y = y_i) = \sum_{y_i \in R_Y} \P(y_i)\P(X \in A| Y = y_i)
+    $$
+    The marginal PMF of $p(x|y)$ for any $x|y \in R_X \x R_Y$ is
+    $$
+    p(x|y) = \sum_{z_i \in R_Z} p((x,z_i)|y)
+    $$
+    The conditional PDF of $X$ given $Y = y$ is 
+    $$
+    f(x|y) = \frac{f(x,y)}{f(y)} = \frac{f(x)f(y|x)}{f(y)}
+    $$
+    The conditional CDF of $X$ given $Y = y$ is 
+    $$
+    F(x|y) = \P(X \le x | Y = y) = \int_{-\infty}^x f(x|y) \, dx
+    $$
+    The conditional probability of $X \in A$ given $Y = y$ is 
+    $$
+    \P(X \in A | Y = y) = \int_A f(x|y) \, dx
+    $$
+    The law of total probability gives
+    $$
+    \P(X \in A) = \int_A \P(X \in A | Y = y) f(y) \, dy
+    $$
+    The marginal CDF of $F(x|y)$ for any $x|y \in R_X \x R_Y$ is
+    $$
+    F(x|y) = \int_Z F((x,z)|y) \, dz
+    $$
+\textbf{Expectation and variance}   \\
+Expectation of some random variables $X$:
+\vspace{-16pt}
+\begin{center}
+\begin{tabular}{c | c | c | c}
+    Geometric($p$): $\frac1p$ & Bernoulli($p$): $p$
+    & Binomial($n,p$): $n p$ & Poisson($\lambda$): $\lambda$
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+Expectation is a linear operator:
+\begin{itemize}[noitemsep,topsep=-10pt]
+    \item
+    $\E[aX+bY+c] = a\E[X] + b\E[Y] + c$
+    \item
+    $\E[X_1 + X_2 + ... + X_n] = \E[X_1] + \E[X_2] + ... + \E[X_n]$
+\end{itemize}
+The variance of a random variable $X$ is defined as
+$$
+\sigma^2 = \t{Var}(X) = \E[(X-\mu_X)^2] = \E[X^2] - (\E[X])^2
+$$
+where $\sigma$ is standard deviation and $\mu_X$ is the expectation of $X$. \\
+If the random variable is $aX+b$,
+$$
+\t{Var}(aX+b) = a^2\t{Var}(X)
+$$
+Variance is not a linear operator, but if $X_i$'s are pairwise independent,
+$$
+\t{Var}(X_1 + X_2 + ... + X_n) = \t{Var}(X_1) + \t{Var}(X_2) + ... + \t{Var}(X_n)
+$$
+Variance of some random variables $X$:
+\vspace{-16pt}
+\begin{center}
+\begin{tabular}{c | c | c | c}
+    Geometric($p$): $\frac{1-p}{p^2}$
+    & Bernoulli($p$): $p(1-p)$
+    & Binomial($p$): $np(1-p)$
+    & Poisson($\lambda$): $\lambda$ 
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+\textbf{Convolution theorem}  \\
+The summation of independent random variables $Z = X + Y$ gives $f_Z(z)$ that is the convolution of the marginal PDFs.
+$$
+f_Z(z) = \int_{-\infty}^\infty f_{XY}(x, z- x) \, dx = \int_{-\infty}^\infty f_X(x)f_Y(z-x) \, dx
+$$
+\textbf{Prior distribution}
+\begin{itemize}[itemsep=5pt,topsep=-5pt]
+    \item
+    $\Theta \sim \t{Beta}(\a, \b)$ for $\theta \in (0,1)$
+    $$
+    f(\theta) = \frac1{\B(\a, \b)}\theta^{\a-1}(1-\theta)^{\b-1}
+    $$
+    where $\B(\a,\b) = \frac{\G(\a)\G(\b)}{\G(\a+\b)}$.
+    \item
+    $\Theta \sim \t{Gamma}(\a,\b)$ for $\theta > 0$
+    $$
+    f(\theta) = \frac{\b^\a}{\G(\a)}\theta^{\a-1}e^{-\b\theta}
+    $$
+    where $\G(\a) = (\a-1)!$.
+\end{itemize}
+\textbf{Independent and Identically Distributed (IID)}  \\
+For IID random variables $X_1, X_2, ..., X_n$, a random variable $\overline{X} = \frac1n(X_1 + X_2 + ... + X_n)$ gives
+\vspace{-16pt}
+\begin{center}
+\begin{tabular}{c | c}
+   $\E[\overline{X}] = \E[X_i]$ & $\t{Var}(\overline{X}) = \frac{\t{Var}(X_i)}n$
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+\textbf{Weak Law of Large Numbers (WLLN)}   \\
+If $X_1, X_2, ..., X_n$ with a finite $\mu = \E[X_i] < \infty$ are IID, for any $\epsilon > 0$,
+$$
+\P\left(\left|\frac{X_1 + X_2 + ... + X_n}n - \mu\right| \ge \epsilon\right) \le \frac{\sigma^2}{n\epsilon^2}
+$$
+Thus, $\lim_{n \to \infty} \P(|\overline{X}-\mu| \ge \epsilon) = 0$.
+
+\textbf{Central Limit Theorem (CLT)}  \\
+Denote $\mu = \E[X_i]$ and $\sigma^2 = \t{Var}(X_i)$. Let $Z_n = \frac{\overline{X} - \mu}{\sigma / \sqrt{n}}$ as a standard normal random variable,  
+$$
+\lim_{n \to \infty} \P(Z_n \le z) = \Phi(z)
+$$
+CLT states that the sum of many IID random variable approximately holds normal distribution.
+\vspace{-14pt}
+\begin{enumerate}
+    \item 
+    Write the random value of interest $Y$ as the sum of IID random variables $X_i$'s;
+    \item 
+    $\E[Y] = n\mu$ and $\t{Var}(Y) = n\sigma^2$ where $\mu = \E[X_i]$ and $\sigma^2 = \t{Var}(X_i)$;
+    \item 
+    Given that $\frac{Y-\E[Y]}{\sqrt{\t{Var}(Y)}} = \frac{Y-n\mu}{\sqrt n \sigma}$, by CLT,
+\vspace{-10pt}
+$$
+\P(y_1 \le Y \le y_2) \approx \Phi(\frac{y_2-n\mu}{\sqrt n \sigma}) - \Phi(\frac{y_1-n\mu}{\sqrt n \sigma})
+$$
+\end{enumerate}
+\vspace{-14pt}
+\textbf{Multiplication rule}    \\
+If $X_1,..., X_n$ are pairwise independent,
+$$
+\Pi_{X_1,...,X_n|\Theta}(x_1,...,x_n|\theta) = \Pi_{X_1|\Theta}(x_1|\theta)...\Pi_{X_n|\Theta}(x_n|\theta)
+$$
+
+\newpage
+
+\textbf{1.0.0 Bayesian statistical inference} \\
+There is an unknown quantity $\Theta$ that is going to be estimated. Assume $\Theta$ is a random variable and follows a distribution, the prior distribution is updated by Bayes' rule after data observation.
+$$\Pi_{\Theta|X}(\theta|x) = \frac{\Pi_{\Theta}(\theta) \Pi_{X | \Theta}(x | \theta)}{\Pi_X(x)}$$
+where $\Pi$ is either discrete $p$ or continuous $f$. $\Pi_X(x) = Z(x)$ w.r.t. $\Theta$ is constant so it gives
+$$\t{Posterior} \varpropto \t{Prior} \x \t{Likelihood}$$
+There are four versions of Bayes' rule:
+\begin{itemize}[noitemsep,topsep=-5pt]
+    \item
+    $\Theta \sim p$ and $X \sim p$
+    $$
+    p_{\Theta|X}(\theta | x) = \frac{p_{\Theta}(\theta)p_{X|\Theta}(x|\theta)}{\sum_{\theta_i} p_{\Theta}(\theta_i)p_{X|\Theta}(x|\theta_i)}
+    $$
+    \item
+    $\Theta \sim p$ and $X \sim f$
+    $$
+    p_{\Theta|X}(\theta | x) = \frac{p_{\Theta}(\theta)f_{X|\Theta}(x|\theta)}{\sum_{\theta_i} p_{\Theta}(\theta_i)f_{X|\Theta}(x|\theta_i)}
+    $$
+    \item
+    $\Theta \sim f$ and $X \sim p$
+    $$
+    f_{\Theta|X}(\theta | x) = \frac{f_{\Theta}(\theta)p_{X|\Theta}(x|\theta)}{\int f_{\Theta}(\theta)p_{X|\Theta}(x|\theta) \, d\theta}
+    $$
+    \item
+    $\Theta \sim f$ and $X \sim f$
+    $$
+    f_{\Theta|X}(\theta | x) = \frac{f_{\Theta}(\theta)f_{X|\Theta}(x|\theta)}{\int f_{\Theta}(\theta)f_{X|\Theta}(x|\theta) \, d\theta}
+    $$
+\end{itemize}
+It is noted that $\theta | X$ is also a random variable, and thus it satisfies
+$\int_{-\infty}^{\infty} \frac{\Pi_{\Theta}(\theta^\prime) \Pi_{X | \Theta}(x | \theta^\prime)}{Z(x)} \, d\theta^\prime = 1$.
+
+\textbf{1.1.0 Update process}  \\
+A model is assumed that it follows some mixed distributions. For example,
+$$\begin{cases}
+X = \t{Uniform}(0, \Theta) \\ \Theta = \t{Uniform}(0, 1)
+\end{cases}$$
+Given that $X = x_1$, $f_{\Theta|X}(\theta|x_1) \varpropto f_{\Theta}(\theta)f_{X|\Theta}(x_1|\theta)$ for $\theta \in [x_1,1]$. \\
+Second observation is carried out (i.e. $X = x_2$). Note that $X_1$ and $X_2$ are I.I.D.,
+$$
+f_{\Theta|(X_1, X_2)}(\theta|(x_1, x_2)) \varpropto f_{X_2|(\Theta, X_1)}(x_2|(\theta, x_1))f_{\Theta|X_1}(\theta|x_1) = f_{X_2|\Theta}(x_2|\theta)f_{\Theta|X_1}(\theta|x_1)
+$$
+where $\theta \in [\max(x_1,x_2),1]$. To get actual posterior, $Z(x)$ should be calculated.
+
+\textbf{1.1.1 Prediction}   \\
+Continue example in \textbf{1.1.0 Update process}, the conditional probability for $X_2 \ge x_2 | X_1 = x_1$ is 
+$$
+    \P(X_2 \ge x_2|X_1 = x_1) = \int_{\max(x_1,x_2)}^1 \P(X_2 \ge x_2|\theta)f(\theta|x_1) \, d\theta
+$$
+where $\P(X_2 \ge x_2|\theta) = \int_{x_2}^\theta f(x|\theta) \, dx$. With generality, as $\P(X \in [a,b] | \theta) = \int_a^b f(x|\theta) \, dx$,
+$$
+\P(X_2 \in [a,b]|X_1 = x_1) = \int_{\max(x_1, a)}^\infty \P(X_2 \in [a,b]|\theta)f(\theta|x_1) \, d\theta
+$$
+If $X$ is discrete, single value is considered.
+$$
+\P(X_2 = x_2|X_1 = x_1) = \int_{\max(x_1, x_2)}^\infty \P(X_2 = x_2|\theta)f(\theta|x_1) \, d\theta
+$$
+
+\textbf{1.2.0 Conjugate distributions}  \\
+$Z(x)$ is troublesome to obtain. Instead, there is a shortcut to tackle with posteriors by specific priors.  \\
+If posterior $f_{\Theta|X}(\theta|x)$ and prior $f_{\Theta}(\theta)$ are in the same distribution family, they will be called conjugate.
+\begin{itemize}[itemsep=5pt,topsep=-5pt]
+    \item
+    \textbf{Bernoulli and Beta}    \\
+    Suppose $X_i \sim \t{Bernoulli}(\Theta)$ where $\theta \in (0,1)$ is unknown and forms a random sample.    \\
+    If $f_{\Theta}(\theta) \sim \t{Beta}(\a,\b)$ and $x_i$ indicates desire event, 
+    $$
+    f_{\Theta|X}(\theta|x) \sim \t{Beta}(\a + \sum_{i=1}^n x_i,\b+n-\sum_{i=1}^n x_i)
+    $$
+    $S = \sum_{i=1}^n x_i \in R_X$ means the total number of "successes".   \\
+    $\t{mode}[\Theta] = \frac{\a-1}{\a-1+\b-1}$ is the most likely value of $\t{Beta}(\a,\b)$.  \\
+    If $S >> \a$ and $n - S >> \b$, then $\t{Beta}(\a+S, \b+n-S) \approx \t{Beta}(S,n-S)$.
+    \item 
+    \textbf{Poisson and Gamma}    \\
+    Suppose $X_i \sim \t{Poisson}(\Theta)$ where mean $\theta > 0$ is unknown and forms a random sample.    \\
+    If $f_{\Theta}(\theta) \sim \t{Gamma}(\a,\b)$ and $x_i$ indicates desire event,
+    $$
+    f_{\Theta|X}(\theta|x) \sim \t{Gamma}(\a + \sum_{i=1}^n x_i,\b+n)
+    $$
+    $S = \sum_{i=1}^n x_i \in R_X$ means the sum of desire events. $n$ is the number of time period.
+    \item 
+    \textbf{Exponential and Gamma}    \\
+    Suppose $X_i \sim \t{Gamma}(\Theta)$ where mean $\theta > 0$ is unknown and forms a random sample.    \\
+    If $f_{\Theta}(\theta) \sim \t{Gamma}(\a,\b)$ and $x_i$ indicates desire event,
+    $$
+    f_{\Theta|X}(\theta|x) \sim \t{Gamma}(\a + n, \b + \sum_{i=1}^n x_i)
+    $$
+                       
+    $S = \sum_{i=1}^n x_i \in R_X$ means the number of desire events. $n$ is the sum of waiting time.
+    \item 
+    \textbf{Normal and Normal}    \\
+    Suppose $X_i \sim \mathcal{N}(\mu, \sigma^2)$ with unknown mean $\mu$ and $\sigma^2 > 0$ forms a random sample.    \\
+If $f_{\Theta}(\mu) \sim \mathcal{N}(\mu_0, \sigma^2_0)$ and $x_i$ indicates desire event,
+$$
+f_{\Theta|X}(\mu|x) \sim \mathcal{N}(\frac{\sigma^2\mu_0 + \sigma^2_0\sum_{i=1}^n x_i}{\sigma^2 + n\sigma^2_0}, \frac{\sigma^2\sigma_0^2}{\sigma^2 + n\sigma^2_0})
+$$
+$S = \sum_{i=1}^n x_i \in R_X$ means the sum of desire events.  \\
+If $\sigma_0^2 = \sigma^2 = 1$,
+    \vspace{-16pt}    
+    \begin{center}
+    \begin{tabular}{c | c}
+        $\mu^\prime = \frac{\mu_0 + \sum_{i=1}^n x_i}{n+1}$
+        & $\sigma^{\prime2} = \frac1{n+1}$
+    \end{tabular}
+    \end{center}
+    \vspace{-14pt}
+\end{itemize}
+
+\textbf{1.2.1 Maximum A Posterior (MAP) Estimation} \\
+To find the MAP estimate of $X$, given that $\Theta=\theta$,
+$$
+\hat{\theta}_{\t{MAP}} \to \max f_{\Theta}(\theta)f_{X|\Theta}(x|\theta) 
+$$
+The direct approach for such function is
+\vspace{-16pt}    
+\begin{center}
+\begin{tabular}{c | c}
+    $\frac{\partial f_{\Theta | X}(\theta | x)}{\partial \theta} = 0$   &
+    $\frac{\partial f_{\Theta}(\theta)f_{X|\Theta}(x|\theta)}{\partial \theta} = 0$
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+If random variables is discrete, PDF $f$ becomes required PMF $p$.
+\begin{itemize}[itemsep=5pt,topsep=-5pt]
+    \item 
+    For any $\t{Beta}(\a,\b)$,
+    $$
+    \hat{\theta}_{\t{MAP}} = \t{mode}[\t{Beta}(\a,\b)] = \frac{\a-1}{\a+\b-2}
+    $$
+    Thus, if $f_{\Theta}(\theta) \sim \t{Beta}(\a,\b)$ and $f_{\Theta|X}(\theta|x) \sim \t{Beta}(\a + h,\b + t)$,
+    $$
+    \hat{\theta}_{\t{MAP}} = \t{mode}[\t{Beta}(\a+h,\b+t)] = \frac{\a+h-1}{\a+\b+n-2}
+    $$
+    \item 
+    For any $\mathcal{N}(\mu, \sigma^2)$,
+    $$
+    \hat{\theta}_{\t{MAP}} = \t{mode}[\mathcal{N}(\mu_0, \sigma^2_0)] = \mu
+    $$
+    Thus, if $f_{\Theta}(\mu) \sim \mathcal{N}(\mu_0, \sigma^2_0)$ and $f_{\Theta|X}(\mu|x) \sim \mathcal{N}(\frac{\sigma^2\mu_0 + \sigma^2_0\sum_{i=1}^n x_i}{\sigma^2 + n\sigma^2_0}, \frac{\sigma^2\sigma_0^2}{\sigma^2 + n\sigma^2_0})$,
+    $$
+    \hat{\theta}_{\t{MAP}} = \t{mode}[\mathcal{N}(\frac{\sigma^2\mu_0 + \sigma^2_0\sum_{i=1}^n x_i}{\sigma^2 + n\sigma^2_0}, \frac{\sigma^2\sigma_0^2}{\sigma^2 + n\sigma^2_0})] = \frac{\sigma^2\mu_0 + \sigma^2_0\sum_{i=1}^n x_i}{\sigma^2 + n\sigma^2_0}
+    $$
+\end{itemize}
+
+\textbf{1.2.2 Binary hypothesis testing}   \\
+It is not always lucky to calculate $\hat{\theta}_{\t{MAP}} \to \max f_{\Theta}(\theta)f_{X|\Theta}(x|\theta)$. \\
+Given that $\Theta = \{\theta_1,..., \theta_m, ..., \theta_n\}$, find $\theta_m$ so that $f_{\Theta}(\theta_m)f_{X|\Theta}(x|\theta_m)$ is the largest.
+\begin{itemize}[noitemsep,topsep=-5pt]
+    \item 
+    Binary hypothesis testing: $\Theta = \{\theta_0, \theta_1\}$ to determine whether
+    $$
+    \frac{f_{\Theta}(\theta_0)f_{X|\Theta}(x|\theta_0)}{f_{\Theta}(\theta_1)f_{X|\Theta}(x|\theta_1)} > 1
+    $$
+    $\hat{\theta}_{\t{MAP}} = \theta_0$ if it holds. 
+\end{itemize}
+But $\hat{\theta}_{\t{MAP}} \ne \theta$ may happen as error. Given that $\Theta = \{\theta_0, \theta_1\}$, the probability of error on average is
+$$
+\P(\hat{\theta}_{\t{MAP}} \ne \theta) = \P(\hat{\theta}_{\t{MAP}} = \theta_0 | \theta = \theta_1)\P(\theta = \theta_1) + \P(\hat{\theta}_{\t{MAP}} = \theta_1 | \theta = \theta_0)\P(\theta = \theta_0)
+$$
+Denote $\theta_0$ as negative and $\theta_1$ as positive, they are false negative and false positive.
+
+\textbf{2.0.0 Classical (frequentist) statistical inference}  \\
+The unknown quantity $\theta$ is assumed to be fixed. Before guessing the true face of $\theta$, point estimator $\hat \Theta = h(X_1,...,X_n)$ is defined while observed data $X = \{X_1, ..., X_n\}$ is given.
+\begin{itemize}[itemsep=5pt,topsep=-5pt]
+    \item 
+    Bias: it describes how far $\hat\Theta$ is from the real $\theta$ on average.
+    $$
+    B(\hat\Theta) = \E[\hat\Theta] - \theta
+    $$
+    If $B(\hat\Theta) = 0$, $\hat\Theta$ is \textbf{unbiased} estimator of $\theta$. 
+    Another situation is that if $n$ becomes sufficiently large and
+    $$
+    \lim_{n\to\infty} B(\hat\Theta_n) = \lim_{n\to\infty} \E[\hat\Theta_n] - \theta = 0
+    $$
+    It is asymptotically unbiased.  \\
+    Yet, unbiasedness doesn't mean goodness.
+    \item 
+    Mean square error (MSE): it measures the distance between $\hat\Theta$ and $\theta$. The smaller it is, the greater the \textbf{goodness} is.
+    $$
+    MSE(\hat\Theta) = \E[(\hat\Theta - \theta)^2] = \t{Var}(\hat\Theta^2) + B(\hat\Theta)^2
+    $$
+    \item 
+    Consistency: $\hat\Theta$ converges to real $\theta$ as sample size $n$ gets larger while $\epsilon$ gets smaller. 
+    $$
+    \lim_{\epsilon \to 0}\lim_{n\to\infty} \P(|\hat\Theta_n - \theta| \ge \epsilon) = 0 \rightarrow \lim_{n\to\infty} MSE(\hat\Theta_n) = 0
+    $$
+    Thus, the $\hat\Theta$ is \textbf{consistent} estimator of $\theta$.
+\end{itemize}
+
+\newpage
+
+\textbf{2.0.1 Sample statistics}  \\
+The greatness of natural world can embrace everything but human can only get it partially. The numerical descriptive measures describes the samples, which are just part of natural world. Sample distribution shoud be as close as possible to population (probability) distribution.
+\begin{itemize}[itemsep=5pt,topsep=-5pt]
+    \item 
+    Sample mean:
+    $$
+    \overline X = \frac{X_1 + ... + X_n}n
+    $$
+    Expectation is population mean and denoted as $\mu$.    \\
+    As $\E[\overline X] = \E[X_i] = \mu$, $\overline X$ is an unbiased estimator of $\E[X]$.  \\
+    Besides, sample mean's consistency is based on WLLN as
+    $$
+    \lim_{n \to \infty} \P(|\overline X - \mu| \ge \epsilon) \le \sigma^2 / n\epsilon^2 = \delta
+    $$
+    $\epsilon$ is sampling error while $\delta$ is confidence error. It is sample proportion $\hat p$ for $X \sim \t{Bernoulli}(p)$.
+    \item 
+    Sample variance:
+    $$
+    \overline S^2 = \frac1n\sum_{i=1}^n(X_i-\overline X)^2 = \frac1n(\sum_{i=1}^nX_i^2-n\overline X^2)
+    $$
+    But $\E[\overline S^2] = \frac{n-1}n\sigma^2$ and $B(\overline S^2) = -\frac{\sigma^2}n$. Therefore, $S^2$ is introduced as the corrected $\overline S^2$ and it is the unbiased estimator of $\t{Var}(X)$.
+    $$
+    S^2 = \frac{n}{n-1}\overline S^2= \frac1{n-1}\sum_{i=1}^n(X_i-\overline X)^2
+    $$
+\end{itemize}
+\textbf{2.1.0 Maximum Likelihood Estimation (MLE) (1)} \\
+To find the MLE of $X$ given that $\Theta=\theta$,
+$$
+\hat\theta_{\t{MLE}} \to \max f_X(x_1,...,x_n; \theta)
+$$
+It means $f_X(x_1,...,x_n;\hat\theta_{\t{MLE}}) = \max f_X(x_1,...,x_n;\theta)$.    \\
+If random variables is discrete, PDF $f$ becomes required PMF $p$.
+
+\textbf{2.1.1 Maximum Likelihood Estimation (MLE) (2)} \\
+$f_X(x_1,...,x_n; \theta)$ has a correspoding value due to different $\theta$. To maximize it,
+$$
+\frac{\partial f_X(x_1,...,x_n; \theta)}{\partial \theta} = 0
+$$
+The solution is the target $\hat \theta_{\t{MLE}}$. With generality,
+$$
+\{\hat\theta_1, ..., \hat\theta_m\} \to \max f_X(x_1,...,x_n; \theta_1, ...,\theta_m)
+$$
+$\hat\Theta_{\t{ML}}(X_1,...,X_n)$ is a random variable  whose value is given by $\hat\theta_{\t{ML}}$ based on observed data. To maximize it,
+$$
+\begin{cases}
+    \frac{\partial f_X(x_1,...,x_n; \theta_1,...,\theta_m)}{\partial \theta_1} = 0  \\
+    \cdots \\
+    \frac{\partial f_X(x_1,...,x_n; \theta_1,...,\theta_m)}{\partial \theta_m} = 0
+\end{cases}
+$$
+Instead of direct computing, log function makes life easier.
+$$
+\begin{cases}
+    \frac{\partial \ln f_X(x_1; \theta_1,...,\theta_m)}{\partial \theta_1} + ... + \frac{\partial \ln f_X(x_n; \theta_1,...,\theta_m)}{\partial \theta_1}= 0  \\
+    \cdots \\
+    \frac{\partial \ln f_X(x_1; \theta_1,...,\theta_m)}{\partial \theta_m} + \frac{\partial \ln f_X(x_n; \theta_1,...,\theta_m)}{\partial \theta_m}= 0
+\end{cases}
+$$
+
+\textbf{2.2.0 Confidence interval (1)} \\
+The numerical descriptive measures can't give all the true face of $\theta$. Point estimator $\hat\theta_n$ changes distintly when $n$ changes. The size of $n$ so that $\hat\theta_n$ is the closest to $\theta$ and the closeness of the closest should be discussed.    \\
+The idea is finding the narrowest interval of $\hat\theta_n$ so that the probability of it is greater or equal to the given confidence interval with confidence parameter $\a$.
+$$
+\P(\hat\theta_n^- \le \theta \le \hat\theta_n^+) \ge 1 - \a
+$$
+To find $[\hat\theta_n^-,\hat\theta_n^+]$, $\hat\theta_n^- = F^{-1}(\frac \a2)$ and $\hat\theta_n^+ = F^{-1}(1-\frac \a2)$. \\
+For $Z \sim \mathcal{N}(0,1)$, z-value is $z_{\frac \a2} = \Phi^{-1}(\frac \a2)$ and $z_{1-\frac \a2} = -z_{\frac \a2}$. Similar to $T \sim t(n-1)$.    \\
+The table of CDF $\P(Z \le z)$ of $\mathcal{N}(0,1)$ and T-table for $\P(T \ge t)$ are used.
+\begin{itemize}[itemsep=5pt,topsep=-10pt]
+    \item
+    If $\sigma^2$ is known and there are non-normals with $n \ge 30$ or $X_i \sim \mathcal{N}(\mu, \sigma^2)$, $\overline X \sim \mathcal{N}(\mu, (\frac{\sigma}{\sqrt n})^2)$ and thus $Z = \frac{\overline X - \mu}{\sigma / \sqrt n}$. The probability should be
+    $$\P\left(\overline X - \frac{\sigma}{\sqrt n}z_{1-\frac \a2} \le \mu \le \overline X + \frac{\sigma}{\sqrt n}z_{1-\frac \a2}\right) \ge 1 - \a
+    $$
+    Once $\overline X = \overline x$, it is $100(1-\a)\%$ confident that $\mu \in [\overline x - \frac{\sigma}{\sqrt n}z_{1-\frac \a2}, \overline x + \frac{\sigma}{\sqrt n}z_{1-\frac \a2}]$.
+    \item 
+    If $\sigma^2$ is unknown and $n \ge 30$, unbiased standard deviation $S$ replaces $\sigma$.   \\
+    The probability should be
+    $$\P\left(\overline X - \frac{S}{\sqrt n}z_{1-\frac \a2} \le \mu \le \overline X + \frac{S}{\sqrt n}z_{1-\frac \a2}\right) \ge 1 - \a
+    $$
+    Once $\overline X = \overline x$, it is $100(1-\a)\%$ confident that $\mu \in [\overline x - \frac{S}{\sqrt n}z_{1-\frac \a2}, \overline x + \frac{S}{\sqrt n}z_{1-\frac \a2}]$. 
+    \item 
+    If $\sigma^2$ is unknown and $n < 30$, $T = \frac{\overline X - \mu}{S/\sqrt n} \sim t(n-1)$ is used.   \\
+    The probability should be
+    $$\P\left(\overline X - \frac{S}{\sqrt n}t_{\frac \a2} \le \mu \le \overline X + \frac{S}{\sqrt n}t_{\frac \a2}\right) \ge 1 - \a
+    $$
+    Once $\overline X = \overline x$, it is $100(1-\a)\%$ confident that $\mu \in [\overline x - \frac{S}{\sqrt n}t_{\frac \a2}, \overline x + \frac{S}{\sqrt n}t_{\frac \a2}]$.  \\
+    $df$ stands for degrees of freedom, and $p$ is $t$ in $\P(T \ge t)$.  
+\end{itemize}
+Special case: $X \sim \t{Bernoulli}(p)$ with unknown $p$ uses $\sqrt{\hat p(1-\hat p)}$ to approximate $\sigma$ where $\hat p$ is sample proportion as number of ones over total number.
+
+\textbf{2.2.1 Confidence interval (2)}  \\
+It is wondering that $\theta$ is at least or at most a given value. \\
+Lower one-sided confidence interval is
+$$
+\theta \in [\hat\theta_n^-,\infty]
+$$
+It is confident that $\theta$ is at least equal to $\hat\theta_n^-$.    \\
+Upper one-sided confidence interval is 
+$$
+\theta \in [-\infty,\hat\theta_n^+]
+$$
+It is confident that $\theta$ is at most equal to $\hat\theta_n^+$.
+
+\newpage
+
+\textbf{2.3.0 Classical general hypothesis testing (1)}  \\
+The hypothesis $H_0$ is called the null hypothesis. $H_1$ is the alternative hypothesis.    \\
+Two types of error are here:
+\begin{itemize}[itemsep=5pt,topsep=-10pt]
+    \item 
+    Type I error (false rejection, false positive): $H_0$ is true, but statistics reject $H_0$.
+    \item 
+    Type II error (false acceptance, false negative): $H_0$ is false, but statistics accept $H_0$.
+\end{itemize}
+
+\textbf{2.3.1 Classical general hypothesis testing (2)}  \\
+Composite hypothesis $H_1$ holds incomplete specification. The general settings and definitions are
+\begin{enumerate}[itemsep=5pt,topsep=-10pt]
+    \item 
+    Specify null hypothesis $H_0$ and the complement of it $H_1$.
+    \item 
+    Choose a statistic, a real-valued function of data, to build the test (i.e. $\overline{X}$).
+    \item
+    Assume $H_0$ is true, look for statistical evidence to reject $H_0$/ accept $H_1$.
+    \item 
+    If the assumption fails, $H_0$ is rejected. Otherwise, $H_0$ is accepted.
+\end{enumerate}
+$H_0$ is for $\theta \in S_0$ and $H_1$ is for $\theta \in S_1$, where $S = S_0 + S_1$ and $S_0 \cap S_1 = \varnothing$. \\
+The reject region $R$ means $H_0$ is rejected when the observed data fall in $R$. On the contrary, $A = R^c = \R - R$ is acceptance region so $H_0$ is accepted when the observed data fall in $A$.
+
+\textbf{2.4.0 Hypothesis testing for mean}   \\
+Here are different hypothesis testing for $\overline X$. The $\le$ or $\ge$ can be repalced with $=$.
+\vspace{-16pt}
+\begin{center}
+\begin{tabular}{c | c} 
+    Two-sided test:
+    $
+    \begin{cases}
+        H_0: \mu = \mu_0  \\
+        H_1: \mu \ne \mu_0
+    \end{cases}
+    $
+    & 
+    One-sided test:
+    $
+    \begin{cases}
+        H_0: \mu \le \mu_0  \\
+        H_1: \mu  > \mu_0
+    \end{cases}
+    $
+    or
+    $
+    \begin{cases}
+        H_0: \mu \ge \mu_0  \\
+        H_1: \mu  < \mu_0
+    \end{cases}
+    $
+\end{tabular}
+\end{center}
+\vspace{-14pt}
+
+\textbf{2.4.1 Hypothesis testing for mean -- critical value approach}   \\
+Based on \textbf{2.4.0}, the critical value approach is the followings
+\begin{itemize}[itemsep=5pt,topsep=-10pt]
+    \item 
+    Two-sided test:
+    \begin{enumerate}[itemsep=5pt,topsep=-10pt]
+        \item 
+        Assume $H_0: \mu = \mu_0$ is true. Set rejection region: $|\overline X - \mu_0| \ge \xi$.
+        \item 
+        Determine $\xi$ by solving $\a = \P(|\overline X - \mu_0| \ge \xi; \mu = \mu_0)$:
+        \begin{itemize}[itemsep=5pt,topsep=-10pt]
+            \item 
+            If $\sigma^2$ is known and there are non-normals with $n \ge 30$ or $X_i \sim \mathcal{N}(\mu, \sigma^2)$, $Z = \frac{\overline X - \mu}{\sigma / \sqrt n}$.
+            $$
+            \a = \P(|\overline X - \mu_0| \ge \xi) = \P(|Z| \ge z_{1-\frac \a 2})
+            $$
+            \item 
+            If $\sigma^2$ is unknown and $n \ge 30$, replace $\sigma$ with $S$.
+            \item 
+            If $\sigma^2$ is unknown and $n < 30$, use $T = \frac{\overline X - \mu_0}{S/\sqrt n} \sim t(n-1)$.
+        \end{itemize}
+        \item 
+        Once $\overline X = \overline x$, if $\frac{|\overline x - \mu_0|}{\sigma / \sqrt n} \ge z_{1-\frac \a 2}$, $\frac{|\overline x - \mu_0|}{S / \sqrt n} \ge z_{1-\frac \a 2}$ or $\frac{|\overline x - \mu_0|}{S / \sqrt n} \ge t_{\frac \a 2}$, $H_0$ is rejected.
+\end{enumerate}
+    \item 
+    Right-sided test:
+    \begin{enumerate}[itemsep=5pt,topsep=-10pt]
+        \item 
+        Assume $H_0: \mu = \mu_0$ is true and let $H_1: \mu > \mu_0$.
+        \item 
+        Set $\a = \P(\overline X - \mu_0 \ge \xi; \mu = \mu_0) \ge \P(\overline X - \mu_0 \ge \xi; \mu \le \mu_0)$:
+        \begin{itemize}[itemsep=5pt,topsep=-10pt]
+            \item 
+            If $\sigma^2$ is known and there are non-normals with $n \ge 30$ or $X_i \sim \mathcal{N}(\mu, \sigma^2)$, $Z = \frac{\overline X - \mu}{\sigma / \sqrt n}$.
+            $$
+            \a = \P(\overline X - \mu_0 \ge \xi) = \P(Z \ge z_{1-\a})
+            $$
+            \item 
+            If $\sigma^2$ is unknown and $n \ge 30$, replace $\sigma$ with $S$.
+            \item 
+            If $\sigma^2$ is unknown and $n < 30$, use $T = \frac{\overline X - \mu_0}{S/\sqrt n} \sim t(n-1)$.
+        \end{itemize}
+        \item 
+        Once $\overline X = \overline x$, if $\frac{\overline x - \mu_0}{\sigma / \sqrt n} \ge z_{1-\a}$, $\frac{\overline x - \mu_0}{S / \sqrt n} \ge z_{1-\a}$ or $\frac{\overline x - \mu_0}{S / \sqrt n} \ge t_{\a}$, $H_0$ is rejected.
+    \end{enumerate}
+    \item 
+    Left-sided test:
+    \begin{enumerate}[itemsep=5pt,topsep=-10pt]
+        \item 
+        Assume $H_0: \mu = \mu_0$ is true and let $H_1: \mu < \mu_0$.
+        \item 
+        Set $\a = \P(\overline X - \mu_0 \le -\xi; \mu = \mu_0) \ge \P(\overline X - \mu_0 \le -\xi; \mu \ge \mu_0)$:
+        \begin{itemize}[itemsep=5pt,topsep=-10pt]
+            \item 
+            If $\sigma^2$ is known and there are non-normals with $n \ge 30$ or $X_i \sim \mathcal{N}(\mu, \sigma^2)$, $Z = \frac{\overline X - \mu}{\sigma / \sqrt n}$.
+            $$
+            \a = \P(\overline X - \mu_0 \le -\xi) = \P(Z \le -z_{1-\a})
+            $$
+            \item 
+            If $\sigma^2$ is unknown and $n \ge 30$, replace $\sigma$ with $S$.
+            \item 
+            If $\sigma^2$ is unknown and $n < 30$, use $T = \frac{\overline X - \mu_0}{S/\sqrt n} \sim t(n-1)$.
+        \end{itemize}
+        \item 
+        Once $\overline X = \overline x$, if $\frac{\overline x - \mu_0}{\sigma / \sqrt n} \le -z_{1-\a}$, $\frac{\overline x - \mu_0}{S / \sqrt n} \le -z_{1-\a}$ or $\frac{\overline x - \mu_0}{S / \sqrt n} \le -t_{\a}$, $H_0$ is rejected.
+    \end{enumerate}
+\end{itemize}
+
+\textbf{2.4.2 Hypothesis testing for mean -- p-value approach}  \\
+\textbf{P-value} is the lowest significant level $\a$ so that $H_0$ is rejected.
+\begin{itemize}[itemsep=5pt,topsep=-10pt]
+    \item 
+    Two-sided test:
+    \begin{enumerate}[itemsep=5pt,topsep=-10pt]
+        \item 
+        Assume $H_0: \mu = \mu_0$ is true and estimate sample mean $\mu$. 
+        \item 
+        The rejection region is $R = \{|\overline X - \mu_0| \ge |\overline x -\mu_0|\}$. Compute $P(|\overline X - \mu_0| \ge |\overline x - \mu_0| ; \mu = \mu_0)$:
+        \begin{itemize}[itemsep=5pt,topsep=-10pt]
+            \item 
+            If $\sigma^2$ is known and there are non-normals with $n \ge 30$ or $X_i \sim \mathcal{N}(\mu, \sigma^2)$, $Z = \frac{\overline X - \mu}{\sigma / \sqrt n}$.
+            $$
+            p = \P\left(Z \ge \left\lvert\frac{\overline x - \mu_0}{\sigma / \sqrt n}\right\rvert\right) + \P\left(Z \le -\left\lvert\frac{\overline x - \mu_0}{\sigma / \sqrt n}\right\rvert\right)
+            $$
+            \item 
+            If $\sigma^2$ is unknown and $n \ge 30$, replace $\sigma$ with $S$.
+            \item
+            If $\sigma^2$ is unknown and $n < 30$, use $T = \frac{\overline X - \mu_0}{S/\sqrt n} \sim t(n-1)$.
+        \end{itemize}
+    \end{enumerate}
+    \item 
+    Right-sided test:
+    \begin{enumerate}[itemsep=5pt,topsep=-10pt]
+        \item 
+        Assume $H_0: \mu = \mu_0$ is true and $H_1: \mu > \mu_0$. Estimate sample mean $\mu$. 
+        \item 
+        The rejection region is $R = \{\overline X - \mu_0 \ge \overline x -\mu_0 \}$. Compute $P(\overline X - \mu_0 \ge \overline x - \mu_0 ; \mu = \mu_0)$:
+        \begin{itemize}[itemsep=5pt,topsep=-10pt]
+            \item 
+            If $\sigma^2$ is known and there are non-normals with $n \ge 30$ or $X_i \sim \mathcal{N}(\mu, \sigma^2)$, $Z = \frac{\overline X - \mu}{\sigma / \sqrt n}$.
+            $$
+            p = \P\left(Z \ge \frac{\overline x - \mu_0}{\sigma / \sqrt n}\right)
+            $$
+            \item
+            If $\sigma^2$ is unknown and $n \ge 30$, replace $\sigma$ with $S$.
+            \item
+            If $\sigma^2$ is unknown and $n < 30$, $T = \frac{\overline X - \mu_0}{S/\sqrt n} \sim t(n-1)$.
+        \end{itemize}
+    \end{enumerate}
+    \item 
+    Left-sided test:
+    \begin{enumerate}[itemsep=5pt,topsep=-10pt]
+        \item 
+        Assume $H_0: \mu = \mu_0$ is true and $H_1: \mu < \mu_0$. Estimate sample mean $\mu$. 
+        \item 
+        The rejection region is $R = \{\overline X - \mu_0 \le \overline x -\mu_0\}$. Compute $P(\overline X - \mu_0 \le \overline x - \mu_0 ; \mu = \mu_0)$:
+        \begin{itemize}[itemsep=5pt,topsep=-10pt]
+            \item 
+            If $\sigma^2$ is known and there are non-normals with $n \ge 30$ or $X_i \sim \mathcal{N}(\mu, \sigma^2)$, $Z = \frac{\overline X - \mu}{\sigma / \sqrt n}$.
+            $$
+            p = \P\left(Z \le \frac{\overline x - \mu_0}{\sigma / \sqrt n}\right)
+            $$
+            \item
+            If $\sigma^2$ is unknown and $n \ge 30$, replace $\sigma$ with $S$.
+            \item
+            If $\sigma^2$ is unknown and $n < 30$, use $T = \frac{\overline X - \mu_0}{S/\sqrt n} \sim t(n-1)$.
+        \end{itemize}
+    \end{enumerate}
+\end{itemize}
+If $\t{p-value} \le \a$, $H_0$ is rejected. Otherwise, accept it.
+
+\newpage
+
+\textbf{2.5.0 Likelihood Ratio Test (LRT) (1)}  \\
+Consider two simple hypotheses, $H_0$ is rejected if
+$$
+\lambda(x_1,...,x_n) = \frac{f_X(x_1,...,x_n;H_1)}{f_X(x_1,...,x_n;H_0)} > \xi
+$$
+where $\xi$ is the critical value. Otherwise, $H_0$ is accepted. Replace $f$ with $\P$ is necessary.
+
+\textbf{2.5.1 Likelihood Ratio Test (LRT) (2)}  \\
+After \textbf{Lemma 4}, it is wondering what critical value should it be.
+\begin{enumerate}[itemsep=5pt,topsep=-10pt]
+    \item
+    Define a significant level $\a$ as the acceptable largest false probability.
+    \item 
+    Choose $\xi$ so that
+    $$
+    \P(\lambda(X) > \xi;H_0) = \a
+    $$
+    \item 
+    Once $X = x$, $H_0$ is rejected if $\lambda(x) > \xi$.
+\end{enumerate}
+To find $\xi$, compute $x = \lambda^{-1}(\xi)$ with $X$.  \\
+The false acceptance probability is $\P(\lambda(X) \le \xi;H_1)$.
+
+\textbf{3.0.0 Comparing populations (1)}    \\
+Given IID $X_i$ with $\mu_X$ and $\sigma^2_X$ and IID $Y_i$ with $\mu_Y$ and $\sigma^2_Y$, and they are independent.
+\begin{itemize}[itemsep=5pt,topsep=-10pt]
+    \item 
+    Two-sided test: evaluate whether they share same statistic.
+    \item 
+    One-sided test: compare the statistic greatness  between them.
+\end{itemize}
+With two random variables, the hypothesis testings are rewritten as 
+\begin{itemize}[itemsep=5pt,topsep=-10pt]
+    \item 
+    Two-sided test: $H_0: \mu_X - \mu_Y = 0$ and $H_1: \mu_X - \mu_Y \ne 0$.
+    \item 
+    Right-sided test: $H_0: \mu_X - \mu_Y = 0$ and $H_1: \mu_X - \mu_Y > 0$.
+    \item 
+    Left-sided test: $H_0: \mu_X - \mu_Y = 0$ and $H_1: \mu_X - \mu_Y < 0$.
+\end{itemize}
+Based on \textbf{2.4.1} and \textbf{2.4.2}, firstly assume that $\mu_X = \mu_Y$.
+
+\textbf{3.0.1 Comparing populations (2)}    \\
+Do the similar way with \textbf{2.4.1} and \textbf{2.4.2} as critical value approach or p-value approach.
+\begin{itemize}[itemsep=5pt,topsep=-10pt]
+\item
+If $n \ge 30$ or normals, $\overline X - \overline Y \sim \mathcal{N}(\mu_X-\mu_Y, \sigma_X^2/n_X + \sigma_Y^2/n_Y)$ so $Z = \frac{(\overline X - \overline Y) - (\mu_X - \mu_Y)}{\sigma_D}$. 
+$$
+\sigma_D = \sqrt{\sigma_X^2/n_X + \sigma_Y^2/n_Y}
+$$
+Repalce unknown $\sigma_i$ with $S_i$. Assume $\mu_X = \mu_Y$, $\frac{\overline X - \overline Y}{\sigma_D}\sim \mathcal{N}(0,1)$.
+\item
+If $\sigma^2_X = \sigma^2_Y$ are unknown and $n < 30$, $T = \frac{(\overline X - \overline Y) - (\mu_X - \mu_Y)}{s_D \sqrt{1/n_X + 1/n_Y}}$.
+$$
+s_D = \sqrt{[(n_X-1)S_X^2 + (n_Y-1)S_Y^2] / (n_X+n_Y-2)}
+$$
+Assume $\mu_X = \mu_Y$, $\frac{\overline X - \overline Y}{s_D \sqrt{1/n_X + 1/n_Y}} \sim t(n_X + n_Y - 2)$.
+\end{itemize}
+Special case: $X \sim \t{Bernoulli}(p)$ uses $
+\sigma_D = \sqrt{p(1-p)}\sqrt{1/n_X + 1/n_Y}
+$. Replace unknown $p$ with sample proportion $\hat p$ as number of ones over total number.
+
+\textbf{3.0.2 Comparing populations (3)}    \\
+If $X_i$ and $Y_i$ are normals but dependent, \textbf{3.0.0} and \textbf{3.0.1} fail. $X - Y \sim \mathcal{N}(\mu_X-\mu_Y, \sigma^2_X + \sigma^2_Y - 2\sigma_{XY})$.    \\
+Instead, looking for other independent variables is feasible.
+\newpage
+
+\textbf{Lemma 1}    \\
+For \textbf{1.1.2 Update process}, the detailed proof is here:
+\Eq{
+    f_{\Theta|(X_1, X_2)}(\theta|(x_1, x_2)) \= \frac{f_{(\Theta,X_1,X_2)}(\theta,x_1,x_2)}{f_{X_1,X_2}(x_1,x_2)} = \frac{f_{X_2|(\Theta,X_1)}(x_2|(\theta,x_1))f_{(\Theta,X_1)}(\theta,x_1)}{f_{X_1,X_2}(x_1,x_2)} \\
+    \= \frac{f_{X_2|(\Theta,X_1)}(x_2|(\theta,x_1))f_{\Theta|X_1}(\theta|x_1)f_{X_1}(x_1)}{f_{X_1,X_2}(x_1,x_2)} = \frac{f_{X_2|(\Theta,X_1)}(x_2|(\theta,x_1))f_{\Theta|X_1}(\theta|x_1)}{f_{X_2|X_1}(x_2|x_1)}    \\
+    &\varpropto f_{X_2|\Theta}(x_2|\theta)f_{\Theta|X_1}(\theta|x_1)
+}
+Note that $f_{X_2|X_1}(x_2|x_1)$ w.r.t $\theta$ is constant. \\
+For more observations, if $X_1,...X_n$ are I.I.D., 
+$$f_{\Theta|(x_1,...,x_n)}(\theta|(x_1,...,x_n)) \varpropto f_{(X_1,...,X_n)|\Theta}((x_1,...,x_n)|\theta)f_{\theta}(\theta) = f_{X_1|\Theta}(x_1|\theta)...f_{X_n|\Theta}(x_n|\theta)f_{\Theta}(\theta)$$
+where $\theta \in [\max(x_1,...,x_n), \infty]$.
+
+\textbf{Lemma 2}    \\
+For \textbf{1.1.3 Conjugate distributions}, there are examples:
+\begin{itemize}[noitemsep,topsep=-5pt]
+    \item
+    Prior: $\Theta \sim \t{Uniform}(0,1) = \t{Beta}(1,1)$  \\
+    Observation: {H, T, T} 
+    $$
+    \Theta|X \sim \t{Beta}(2,3)
+    $$
+    \item 
+    Prior: $\Theta \sim \t{Gamma}(3, 2)$  \\
+    Observation: Today, number of phones sold is 3.
+    $$
+    \Theta|X \sim \t{Gamma}(6,3)
+    $$
+    \item 
+    Prior: $\Theta \sim \t{Gamma}(1,2)$ \\
+    Observation: The times between successive phones sold are 1.5, 2 and 2.5.
+    $$
+    \Theta|(X_1,X_2,X_3) \sim \t{Gamma}(4, 8)
+    $$
+    \item 
+    Prior: $\Theta \sim \mathcal{N}(0,1)$ \\
+    Observation: $\mathcal{N}(\Theta, 1)$ gives 3.97, 4.09 and 3.11.
+    $$
+    \Theta|(X_1,X_2,X_3) \sim \mathcal{N}\left(\frac{0 + 3.97 + 4.09 + 3.11}{1 + 3}, {\frac1{1+3}}\right)
+    $$
+\end{itemize}
+\textbf{Lemma 3}    \\
+The DeMoivre Laplace Limit Theorem is the normal approximation of $S_n = X_1 + X_2 + ... + X_n \sim \t{Binomial}(n,p)$, where $X_i$'s are independent Bernoulli$(p)$ random variables. By CLT,
+$$
+S_n^\prime = \frac{\frac1n(X_1 + X_2 + ... + X_n) - \mu}{\sigma / \sqrt{n}} = \frac{S_n - n\mu}{\sqrt n \sigma}
+$$
+where $\mu = \E[X_i] = p$ and $\sigma^2 = \t{Var}(X_i) = p(1-p)$. Given that $a \le S_n \le b$, therefore,
+$$
+\lim_{n \to \infty} \P\left(\frac{a - np}{\sqrt{np(1-p)}} \le \frac{S_n - np}{\sqrt{np(1-p)}} \le \frac{b - np}{\sqrt{np(1-p)}}\right) = \Phi(b_\mathcal{N}) - \Phi(a_\mathcal{N})
+$$
+$a_\mathcal{N}$ and $b_\mathcal{N}$ means normalized boundary. As $S_n$ is discrete (i.e. $\Z$), the continuity correction gives $a^\prime = a - \frac12$ and $b^\prime= b + \frac12$. Therefore, the required probability should be in form of 
+$$
+\P(a^\prime_\mathcal{N} < a_\mathcal{N} \le S^\prime \le b_\mathcal{N} < b^\prime_\mathcal{N}) \approx \Phi(b_\mathcal{N}^\prime) - \Phi(a^\prime_\mathcal{N})
+$$
+
+\textbf{Lemma 4}    \\
+Given a six-sided die, there are two hypotheses that die is fair $H_0$ or loaded $H_1$.
+$$
+\begin{cases}
+    \P(x;H_0) = \frac16 \\
+    \P(x;H_1) = \frac14 & \t{if } x = 1,2  \\
+    \P(x;H_1) = \frac18 & \t{if } x = 3,4,5,6
+\end{cases}
+$$
+The likelihood ratio is 
+$$
+\lambda(x) = \frac{\P(x;H_1)}{\P(x;H_0)} = 
+\begin{cases}
+    \frac32 & \t{if } x = 1,2  \\
+    \frac34 & \t{if } x = 3,4,5,6
+\end{cases}
+$$
+$H_0$ is rejected/$H_1$ is accepted if $\lambda(x) > \xi$.
+$$
+\begin{cases}
+    \frac32 > \frac34 > \xi  & \t{reject } H_0 \t{ for all } x   \\
+    \frac32 > \xi > \frac34 & \t{reject } H_0 \t{ for } x=1,2 \t{ but accept } H_0 \t{ for } x=3,4,5,6  \\
+    \xi > \frac32 > \frac34  & \t{accept } H_0 \t{ for all } x   \\
+\end{cases}
+$$
+The probability of false rejection $\P(\t{reject } H_0;H_0)$:
+$$ \a(\xi) = 
+\begin{cases}
+    1 & \t{if } \frac32 > \frac34 > \xi   \\
+    \P(X = 1,2 ;H_0) = \frac13 & \t{if } \frac32 > \xi > \frac34 \\
+    0 & \t{if } \xi > \frac32 > \frac34
+\end{cases}
+$$
+The probability of false acceptance $\P(\t{Accept } H_0;H_1)$:
+$$ \b(\xi) = 
+\begin{cases}
+    0 & \t{if } \frac32 > \frac34 > \xi   \\
+    \P(X = 3,4,5 ;H_1) = \frac12 & \t{if } \frac32 > \xi > \frac34 \\
+    1 & \t{if } \xi > \frac32 > \frac34
+\end{cases}
+$$
+If $\xi$ increases, the rejection region $R$ becomes smaller. Thus, the false rejection probability decreases while the false acceptance probability increases.
+
+\textbf{Lemma 5}    \\
+If $\xi$ is given, the error probabilities are
+\begin{itemize}[itemsep=5pt,topsep=-10pt]
+    \item 
+    Type I error:
+    $
+    \P(\lambda(X) > \xi; H_0) = \a
+    $
+    \item 
+    Type II error:
+    $
+    \P(\lambda(X) \le \xi;H_1) = \b
+    $
+\end{itemize}
+If some other test give rejection region $R^\prime$ that obtain smaller previous false rejection probability, i.e.
+$$
+\P(X \in R^\prime;H_0) < \a
+$$
+Then, there must be
+$$
+\P(X \notin R^\prime; H_1) > \b
+$$
+Neyman-Pearson Lemma states LRT offers the smallest $\b$ when $\a$ is fixed.
+\end{document}

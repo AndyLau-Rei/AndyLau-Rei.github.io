@@ -1,0 +1,512 @@
+\documentclass{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{tabto} %Andy
+\usepackage{tikz}
+
+\geometry{a4paper, total={170mm,257mm}, left=15mm, right=15mm, top=15mm} %Andy
+
+
+
+\setlength{\parindent}{0.0in}
+\setlength{\parskip}{16pt} %Andy
+
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}[Thm]{Lemma}
+\newtheorem{Pro}[Thm]{Proposition}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Rem}[Thm]{Remark}
+\newtheorem{Def}[Thm]{Definition}
+
+\def\N{\mathbb{N}}
+\def\Z{\mathbb{Z}}
+\def\Q{\mathbb{Q}}
+\def\R{\mathbb{R}}
+\def\C{\mathbb{C}}
+
+\def\a{\alpha}
+\def\b{\beta}
+\def\g{\gamma}
+\def\d{\delta}
+\def\e{\epsilon}
+\def\th{\theta}
+\def\o{\omega}
+
+\def\bu{\mathbf{u}}
+\def\bv{\mathbf{v}}
+\def\bw{\mathbf{w}}
+
+\def\iff{\Longleftrightarrow}
+\def\to{\rightarrow}
+\def\inj{\hookrightarrow}
+\def\surj{\twoheadrightarrow}
+
+\def\x{\times}
+\def\<{\langle}
+\def\>{\rangle}
+\def\l{\left}
+\def\r{\right}
+\def\inf{\infty}
+\def\circleA{(0,0)circle(1cm)}
+\def\circleB{(0:1.5cm)circle(1cm)}
+\def\={&=} %Andy
+
+\newcolumntype{C}{>{$}c<{$}}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Col}{Col}
+
+\renewcommand{\bf}[1]{\mathbf#1} %Andy
+\renewcommand{\t}[1]{\text{#1}} %Andy
+\newcommand{\arr}[1]{\overset{\rightharpoonup}{#1}} %Andy
+\newcommand{\Eqn}[1]{\begin{align}#1\end{align}}
+\newcommand{\Eq}[1]{\begin{align*}#1\end{align*}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1 \\ \end{pmatrix}}
+
+\begin{document}
+
+\textbf{List of key knowledge}	\\\\
+Force vs P.E.
+$$F(x) = - \frac d{dx} U(x)$$
+P.E. vs Work done
+$$\Delta U = -\t{Work}_{\t{weight}}$$
+Force and momentum
+$$\arr F_{net} = \frac{d \arr p}{dt}$$
+Center of Mass
+\Eq{
+x_{COM} \= \sum\limits_{i=1}^N \frac{x_i m_i}M 	\\
+\= \frac1M \int x \, dm
+}
+Impulse
+\Eq{
+\arr J \= \int_{\t{initial}}^{\t{final}} \arr F(t) \, dt	\\
+\= \arr F_{avg} \cdot \Delta t
+}
+
+\begin{enumerate}
+	\item
+No energy is injected or extracted, the system has a constant energy content.	\\
+$$E_{Mech} = \Delta K + \Delta U$$
+	\item
+No force is applied, the system has a constant momentum attribute.
+	\item
+If an elastic collision occurs and no extra force is applied, and two equal masses are present, mass 2 is at rest,	\\
+the maximum angle between them is $\frac \pi2$ after collision.
+	\item
+Situation is similar to above. Masses have different mass. Angle between the masses, $\phi$ is	\\
+$$\phi_{\t{max}} = \sin^{-1}\frac{m_2}{m_1}$$
+\end{enumerate}
+
+\newpage
+Note that angular displacement is \textbf{not} a vector due to being non-commutative.	
+
+For moment of inertia, 
+\Eq{
+I_{\t{particle}} \= mr^2	\\
+I_{\t{object}} \= \sum_{i=1}^{n} m_ir_i^2 	\\
+I^\prime \= I_{com} + Mh^2 \quad\t{where h is the distance.}
+}
+Take right-handed system.	\\
+For rotational view, there are several formula.
+\Eq{
+K.E._{\t{rotational}} \= \frac12 I\omega^2	\\
+\arr\tau \= \arr r \x \arr F 	\\
+\arr\tau_{net} \= \arr Fr = m\arr ar = m(\arr\a r) \\
+\= I \arr\a	\\
+Power \= \tau\omega	\\
+Work \= \tau \cdot \Delta\th	\\
+\arr L_{\t{object}} \= I\omega		\\
+\arr L_{\t{particle}} \= \arr r \x \arr p
+}
+For tangential view, there are several formula.
+\Eq{
+\arr v \= \arr\omega \x \arr r 	\\
+\arr a \= \arr\a \x \arr r + \arr\omega \x \arr v 
+}
+If it is rolling without slipping,
+\Eq{
+v_{com} \= R\omega	\\
+a_{com} \= R\a 	\\
+K.E._{\t{total}} \= \frac12(MR^2 + I_{com})\omega^2 = \frac12 I^\prime\omega^2
+}
+Different particles in an object have different speeds.
+$$v_{\t{highest}} = 2v_{com}$$
+$$v_{\t{lowest}} = 0$$
+To avoid slipping, a friction is exerted to oppose a given force. It is static friction.	\\
+If it is slipping, there is not direct way to relate $a_{com}$ and $\a$. A kinetic friction is given.
+
+\newpage
+\textbf{Fluid}	\\
+Consider an object is in a fluid.	\\
+Take upward as positive, and $y = 0$ as reference line.
+$$
+p_2 = p_1 + \rho(y_1-y_2)g
+$$
+where $p_2 > p_1$ .	\\
+Pascal's principle: a change in pressure applied to a fluid is transmitted to every portion of fluid and walls of container.
+\Eq{
+\Delta p \= C	\\
+\frac{F_0}{A_0} \= \frac{F_1}{A_1}
+}
+where 0, 1 indicate different positions.	\\
+\\Archimedes's principle,
+$$
+F_b = m_fg
+$$
+where $m_f$ is the mass of fluid displaced.	\\
+\\Due to non-compressibility, $\Delta V = C$, the equation of continuity is
+$$
+A_1v_1 = A_2v_2
+$$
+\\By Bernoulli's equation,
+$$
+p + \frac12\rho v^2 + \rho gh = C
+$$
+where $C$ is a constant indicates about the energy content of an object.	\\
+Thus, 
+$$
+p_1 + \frac12\rho v_1^2 + \rho gh_1 = p_2+ \frac12\rho v_2^2 + \rho gh_2
+$$
+
+\newpage
+\textbf{Simple harmonic motion}
+\Eq{
+x(t) \= x_m\cos(\omega t+\phi)	\\
+v(t) \= -x_m\omega\sin(\omega t+\phi)	\\
+ax(t) \= -x_m\omega^2\cos(\omega t+\phi) = -\omega^2x(t)
+}
+$\phi$ is phase constant and it depends on the displacement and velocity.	\\
+$\omega$ is angular frequency.	\\
+\\
+\textbf{Spring-block}	\\
+By $F = -kx$,
+$$\omega = 2\pi f = \frac{2\pi}T = \sqrt{\frac km}$$
+SHM is the motion of an object experiences a force $-kx$.	\\
+Energy:
+$$E = K + U = \frac12kx_m^2$$	\\
+\textbf{Simple harmonic oscillator (disk)}	\\
+$$\tau = -\kappa\th$$
+where $\kappa$ is torsion constant and depends on self-attributes of the wire.
+$$\omega = 2\pi f = \frac{2\pi}T = \sqrt{\frac \kappa I}$$
+\textbf{Simple pendulum}	\\
+First, do free-body diagure to give $W\sin\th$ and $W\cos\th$.	\\
+Second, consider $\tau = rF$.	\\
+Then, $\tau = I\a$
+$$
+\a = -\frac{mgL}I\sin\th = -\frac{mgL}I\th
+$$
+$$
+\omega = 2\pi f = \frac{2\pi}T = \sqrt{\frac{mgL}I}
+$$
+\textbf{Physical pendulum}	\\
+Replace $L$ to $h$ which is the distance between pivot and center of gravity.	\\
+\\
+\textbf{Wave}
+\Eq{
+y(x, t) \= y_m\sin(kx-\omega t+\phi)
+}
+$y_m$ is amplitude, $k = \frac{2\pi}\lambda$ is angular wave number.	\\
+The displacement of $y$ is the same at both ends of a wavelength:
+$$y(x, t) = y(x+\lambda, t)
+$$
+the displacement of $y$ is the same at both ends of a period:
+$$y(x, t) = y(x, t+T)
+$$
+Given a value of $y(x, t)$, there must exist many $x$ and $t$ to get the value. $kx - \omega t = C$.
+$$
+\sqrt{\frac T\mu} = v = \frac \omega k = f\lambda
+$$
+\textbf{Interference}
+$$
+y_1(x,t) + y_2(x, t) = y_m\sin(kx-\omega t) + y_m\sin(kx-\omega t + \phi) = 2y_m\cos(\frac\phi2)\sin(kx-\omega t + \frac\phi2)
+$$
+\textbf{Standing wave: waves are travelling in opposite directions.}
+$$
+y_1(x,t) + y_2(x, t) = y_m\sin(kx-\omega t) + y_m\sin(kx+\omega t) = 2y_m\sin kx \cos \omega t
+$$
+$$
+n = \frac{2L}\lambda
+$$
+\textbf{Negative sign usually means force/torque is going to reverse the motion's direction.}
+
+\newpage
+\textbf{Momentum}
+\begin{enumerate}[label=\alph*)] 
+\item
+Assume $m_1$ moves at speed $u_1$ while $m_2$ is at rest. and then elastic collision occurs.
+\Eq{
+v_1 \= \frac{m_1-m_2}{m_1+m_2} u_1	\\
+v_1 \= \frac{m_1-m_2}{2m_1} v_2	\\
+v_2 \= \frac{2m_1}{m_1+m_2} u_1
+}
+
+\item
+Elastic collision occurs.	\\
+For mass 1, $m_1$, $u$, $v_1$.	\\
+For mass 2, $m_2$, $u = 0$, $v_2$.
+$$\begin{cases}
+m_1u \= m_1v_1\cos\phi + m_2v_2\cos\th 	\quad(1)\\
+0 \= m_1v_1\sin\phi - m_2v_2\sin\th 	\quad(2)\\
+\frac12 m_1u^2 \= \frac12 m_1v_1^2 + \frac12 m_2 v_2^2 \quad(3)	\\
+m_2v_2^2 \= m_1u^2 - m_1v_1^2
+\end{cases}$$
+For (1) and (2),
+\Eq{
+(m_1u - m_1v_1\cos\phi)^2 \= m_2^2v_2^2\cos^2\th \quad(4)	\\
+m_1^2 v_1^2 \sin^2\phi \= m_2^2 v_2^2 \sin^2\th	\quad(5)	\\
+}
+Add (4) and (5), and consider (3).
+\Eq{
+m_1^2u^2 - 2m_1^2uv_1 \cos\phi + m_1^2v_1^2 \= m_2^2v_2^2	\\
+m_1^2(u^2 - 2uv_1 \cos\phi + v_1^2) \= m_1m_2(u^2-v_1^2)	\\
+m_1(u^2 - 2uv_1 \cos\phi + v_1^2) \= m_2(u^2-v_1^2)	\\
+}
+$u$ is given. So, make $v_1$ be variable.
+\Eq{
+(m_1+m_2)v_1^2 - (2m_1u\cos\phi)v_1 + (m_1-m_2)u^2 \= 0	\\
+\therefore\quad \Delta &\ge 0	\\
+4m_1^2u^2\cos^2\phi - 4(m_1+m_2)(m_1-m_2)u^2 &\ge 0	\\
+\cos^2\phi &\ge \frac{m_1^2-m_2^2}{m_1^2}	\\
+\cos^2\phi &\ge 1 - (\frac{m_2}{m_1})^2	\\
+\sin^2\phi &\le (\frac{m_2}{m_1})^2	\\
+\frac{m_2}{m_1} &\ge \sin\phi	\\
+\therefore\quad \phi_{\t{max}} \= \sin^{-1}\frac{m_2}{m_1}
+}
+Given that $\cos\sin^{-1}x = \sqrt{1-x^2}$,
+\Eq{
+\therefore\quad (m_1+m_2)v_1^2 - 2m_1uv_1\sqrt{1-(\frac{m_2}{m_1})^2} + (m_1-m_2)u^2 \= 0	\\
+v_1 \= \sqrt{\frac{m_1-m_2}{m_1+m_2}}u
+}
+\end{enumerate}
+
+\newpage
+\textbf{Rotation 1}	\\
+For $m$, the acceleration is $a$. Take upward as positive.	\\
+For $M$, there are $f$, $N$, $Mg$ and $T$. The acceleration is $A$.	 Clockwise as positive.
+
+When they static,
+\Eq{
+T - mg \= 0	\quad\t{... (1)}	\\
+Mg\sin\th - T - f \= 0
+}
+Take contact point as pivot, it can obmit $f$.
+$$
+- 2RT + RMg\sin\th = 0	\quad\t{... (2)}
+$$
+Doing with (1) and (2), and thus,
+$$
+\therefore\quad \sin\th_0 = \frac{2m}M
+$$
+For general case,
+\Eq{
+T - mg \= ma	\quad\t{... (1)}	\\
+Mg\sin\th - f - T \= MA	\\
+A \= R\a 	\quad\t{... (2)}
+}
+Take contact point as pivot,
+$$
+- 2RT + RMg\sin\th = (I + MR^2)\a 	\quad\t{...(3)}	\\
+$$
+The length of string is fixed.
+$$\therefore\quad a = 2A \quad\t{... (4)}$$
+For (5),
+\Eq{
+- 2RT + RMg\sin\th \= (I + MR^2)\a 	\\
+- 2Rm(a + g) + RMg\sin\th \= (I + MR^2) \cdot \frac AR	\\
+- 2Rma + Rg(- 2m + M\sin\th) \= (I + MR^2) \cdot \frac a{2R}	\\
+(\frac{I + MR^2}{2R} + 2Rm)a \= Rg(- 2m + M\sin\th)	\\
+a \= \frac{Rg(- 2m + M\sin\th)}{\frac{I + MR^2}{2R} + 2Rm}	\\
+\= \frac{2R^2g(- 2m + M\sin\th)}{I + MR^2 + 4R^2m}	\\
+a \= \frac{2g(M\sin\th - 2m)}{I/R^2 + M + 4m}
+}
+
+\newpage
+\textbf{Rotation 2}	\\
+Given that it is elastic collision, and the momentum attribute is constant.	
+\Eq{
+mu^2 \= mv_1^2 + Mv_2^2 + I\omega^2	\quad\t{... (1)}\\
+mu \= mv_1 + Mv_2 \quad\t{... (2)}
+}
+By $L = r \x p$ and the conservation of angular momentum,
+\Eq{
+dmu \= dmv_1 + I\omega \quad\t{... (3)}
+}
+Thus, 
+\Eq{
+\omega \= \frac{Md}I v_2	\quad\t{... (4)}	\\
+v_1 \= u - \frac Mm v_2	\quad\t{... (5)}
+}
+Sub (4) and (5) to (1),
+\Eq{
+mu^2 \= m(u-\frac{Mv_2}m)^2 + Mv_2^2 + I(\frac{Md}I v_2)^2	\\
+mu^2 \= mu^2 - 2Mv_2u + \frac{M^2 v_2^2}m + Mv_2^2 + \frac{M^2d^2}I v_2^2	\\
+[2u - (1 + \frac Mm + \frac{Md^2}I) v_2] v_2 \= 0		\\
+\therefore\quad 2u \= (1 + \frac Mm + \frac{Md^2}I) v_2	\\
+v_2 \= \frac 2{1 + M/m + Md^2 / I }u 	\\
+\therefore\quad v_1 \= u - \frac Mm \cdot \frac 2{1 + M/m + Md^2 / I }u	\\
+\= (\frac{m + M + Mmd^2 / I}{m + M + Mmd^2 / I} - \frac {2M}{m + M + Mmd^2 / I })u	\\
+v_1 \= \frac{1  - M/m + Md^2 / I}{1 + M/m + Md^2 / I}u 	\\
+\therefore\quad \omega \= \frac {2Md/I}{1 + M/m + Md^2 / I }u
+}
+
+\newpage
+\textbf{Mid-term 1}	\\\\
+Take right as positive.	\\
+Consider $m$,
+\Eq{
+|-f| \= \mu R_m 	\\
+\= 0.3(2)(9.8) = 5.88 \quad\t{N}	\\
+F_{net} \= ma_m	\\
+F - f \= 2a 	\\
+a \= \frac12(10 - 5.88)	\\
+\= 2.06 \quad\t{m/s}^{-2}
+}
+For $M$,
+\Eq{
+F_{net} \= ma 	\\
+-(-f) \= 8a_M 	\\
+a_M \= 0.735 \quad\t{m/s}^{-2}
+}
+Thus, 
+$$\begin{cases}
+s_m \= \frac12a_mt^2	\\
+s_M \= \frac12a_Mt^2
+\end{cases}$$
+Note that $s_m = s_M + L$,
+\Eq{
+\therefore\quad \frac12 (2.06)t^2 \= \frac12 (0.735)t^2 + 3	\\
+t \= 2.13 \quad\t{s}
+}
+\textbf{Key knowledge: Frictions of two objects at the same plane have opposite directions.}
+
+\newpage
+\textbf{Mid-term 2}
+\begin{enumerate}[label=\alph*)] 
+	\item
+Thus, the required length is
+$$
+l = \frac{m_1g}k
+$$
+as $mg = F_s$.
+	\item
+Take upward as positive.
+Denote the end of spring as $O$ when the spring is relaxed.
+\Eq{
+E \= 0	\\
+K.E. + \int_{-l-d}^{-l} -kx \, dx - \int_{-l-d}^{-l} m_1g \, dx\= 0	\\
+-\frac k2 x^2 \Big|_{-l-d}^{-l} \= \frac12 m_1v^2 + m_1g(-l+l+d)	\\
+\frac12m_1v^2 \= -\frac k2 [l^2 - (l+d)^2] - m_1gd 	\\
+\= \frac k2 (2l + d)d - m_1gd 	\\
+m_1v^2 \= kd^2	\\
+v \= \sqrt{\frac k{m_1}}d
+}
+	\item
+To lift up $m_2$, the spring has to be streched in length $l^\prime$.
+$$
+l^\prime = \frac{m_2g}k
+$$
+Treat $m_2$ has not gained $K.E.$ and $P.E.$, and thus
+\Eq{
+E \= 0	\\
+\int_{-l-d}^{l^\prime} -kx \, dx - \int_{-l-d}^{l^\prime} mg \, dx \= 0	\\
+-\frac k2[l^{\prime2}-(l+d)^2] \= m_1g(l+l^\prime+d)	\\
+-l^{\prime2}+l^2+2ld+d^2 \= 2l(l+l^\prime+d)	\\
+-l^{\prime2}+l^2+2ld+d^2 \= 2l^2+2ll^\prime+2ld	\\
+d^2 \= l^{\prime2} + 2ll^\prime+l^2	\\
+d^2 \= (l+l^\prime)^2	\\
+d \= \frac{(m_1+m_2)g}k
+}
+\\
+\textbf{Key knowledge: Pressing down is an introduction of energy to the system. A maximum speed is of course reached when the system goes back to its original state.}	\\\\
+\textbf{
+Key knowledge: In $E = 0$, sign of work done by force depends on directions ; Sign of work done by spring force must be $\int_a^b -kx \, dx$.
+}
+\end{enumerate}
+
+\newpage
+\textbf{Past paper 1}
+\begin{enumerate}[label=\alph*)] 
+	\item
+Choose x-y-Q1 coordinate system along the incline.	\\
+It is noted that $m$ is sliding down. Thus,
+$$\begin{cases}
+N\cos\th - mg \= -ma\sin\th \quad\t{...(1)}	\\
+N\sin\th \= ma\cos\th \quad\t{...(2)}
+\end{cases}$$
+(1) divides (2),
+\Eq{
+\cot\th - \frac{mg}{N\sin\th} \= -\tan\th 	\\
+mg\cos\th - N\cos^2\th \= N\sin^2\th 	\\
+N \= mg\cos\th
+}
+Thus,
+\Eq{
+mg\cos\th\sin\th \= ma\cos\th 	\\
+a \= g\sin\th
+}
+
+	\item
+Choose x-y-Q1 coordinate system along the ground.
+$$\begin{cases}
+N\cos\th - mg \= -ma_y \quad\t{...(3)}\\
+N\sin\th \= ma_x \quad\t{...(4)}	\\
+N\sin\th \= MA \quad\t{...(5)}	\\
+\end{cases}$$
+We need one more equation to relate $N$, $a_x$, $a_y$ and $A$.	\\
+It is noted that $m$ is always on the incline.	\\
+Consider net displacement of $m$.
+\Eq{
+\tan\th \= \frac y{X+x}	\\
+y \= (x+X)\tan\th	\\
+a_y \= (a_x+A)\tan\th \quad\t{...(6)}	
+}
+(6) times $m$, sub (3), (4) and (5).
+\Eq{
+ma_y \= m(a_x+A)\tan\th 	\\
+mg - N\cos\th \= N\sin\th\tan\th + mA\tan\th 	\\
+mg\cot\th - MA\cot^2\th \= MA + mA	\\
+(M\csc^2\th + m)A \= mg\cot\th 	\\
+A \= \frac{mg\cot\th}{M\csc^2\th + m}	\\
+\= \frac{mg\sin\th\cos\th}{M + m\sin^2\th}
+}
+
+	\item
+Given that $M >> m$,
+\Eq{
+A \= \frac{mg\sin\th\cos\th}{M + m\sin^2\th}	\\
+\= \frac{\frac mMg\sin\th\cos\th}{1 + \frac mM\sin^2\th}	\\
+\therefore\quad A \= \frac{0 \cdot \sin\th\cos\th}{1 + 0 \cdot \sin^2\th}	\\
+\= 0
+}
+The situation becomes that of (a).
+
+\newpage
+\textbf{Yoyo about to Skid}	\\
+Choose the center as pivot.
+\Eq{
+\because\quad \tau_{net} \= 0	\\
+Tr \= fR \quad\t{...(1)}	\\
+\because\quad F_{net} \= 0	\\
+T\cos\th \= f \quad\t{...(2)}	\\
+T\sin\th + N \= Mg \quad\t{...(3)}
+}
+Combine (1) and (3),
+$$
+\cos\th = \frac rR
+$$
+It found that all forces pass through the contact point between yoyo and ground.	\\
+\\To find maximum tension, $f \le \mu N$,
+\Eq{
+\therefore\quad T\cos\th &\le \mu N \\
+T\cos\th &\le \mu(Mg-T\sin\th) \\
+T(\cos\th+\mu T\sin\th) &\le \mu Mg \\
+T &\le \frac{\mu Mg}{\cos\th+\mu T\sin\th} \\
+}
+
+\end{enumerate}
+\end{document}
