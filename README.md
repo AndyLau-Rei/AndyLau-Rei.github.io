@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Andy Lau — Personal Academic Webpage (`andylau-rei.github.io`)
 
 A zero-build personal academic homepage and undergraduate digital garden for **Andy Lau** (Computer Science, LLM Agents @ The Chinese University of Hong Kong).
@@ -85,3 +86,6 @@ git add .
 git commit -m "Add new notes"
 git push
 ```
+=======
+Here is Andy Lau's homepage.
+>>>>>>> dd98e6dbb531c70bd304cc9b4b8baf1a5a9e2e28
